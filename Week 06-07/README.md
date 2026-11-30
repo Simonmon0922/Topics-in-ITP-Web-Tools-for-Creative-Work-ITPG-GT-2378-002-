@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.7)
+# AniCur — DIY Animated Cursor Editor (v0.9)
 
 Draw pixel cursors and multi-frame animations in the browser, export real
 Windows `.cur` / `.ani` files. Pure static page: no framework, no build step —
@@ -21,14 +21,15 @@ Note you can't just double-click index.html — browsers block ES modules on `fi
 | `js/canvas-panel.js` | Pixel canvas: rendering (checkerboard → next-frame onion skin → current frame → grid → hotspot cross → selection marquee / paste ghost), paint/pick, hotspot drag in HOTSPOT mode, region select / copy / paste in SELECT mode |
 | `js/frames.js` | Frame navigation: ◀ ▶ ＋ ⧉ ✕ |
 | `js/colors-panel.js` | Color wheel (angle=hue, radius=saturation, slider=lightness) + 16 presets + recent colors (last 8) + hex |
-| `js/preview-panel.js` | Loop playback preview; writes ms/frame into shared state (the .ani export uses it too) |
+| `js/preview-panel.js` | Loop playback preview with ×4 / 1:1 (actual cursor size) toggle; writes ms/frame into shared state (the .ani export uses it too) |
+| `js/sequence-panel.js` | Sequence bar: one thumbnail per frame (click to jump, ＋ to add), redrawn from state events |
 | `js/encoder/cur.js` | One frame → `.cur` bytes (pure function; no DOM, no state events) |
 | `js/encoder/ani.js` | Frames → `.ani` bytes (RIFF ACON container embedding one .cur per frame) |
 | `js/decoder/cur.js` | `.cur` bytes → pixels + hotspot (inverse of the encoder; clear errors outside the supported range) |
 | `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
 | `js/panel-drag.js` | Panel drag reordering (hold a title to drag; order kept in localStorage; pure layout, never touches state) |
 | `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
-| `js/main.js` | Startup; top bar Save/undo-redo/Import/Export/New; Ctrl+Z/Y shortcuts |
+| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; undo-redo); keyboard shortcuts + cheat sheet |
 
 **Iron rule: panel modules never import each other.** To communicate, write to
 state and listen for its events.
@@ -58,7 +59,44 @@ state and listen for its events.
       and dialogs switch between English and Chinese; the choice is an app
       preference saved in its own localStorage key, independent of projects.
       Decoder error messages stay English (technical strings, like the code)
-- [ ] Onion-skin previous-frame option / toggle, more Guide content
+- [x] ERASER 🧽 as an explicit tool (replaces the Transp/Solid toggle, which
+      user testing showed was only readable if you knew the implementation)
+- [x] Brush size 1/2/3 px, shared by PAINT and ERASER (odd sizes center on the
+      clicked cell; size 2 extends right/down)
+- [x] Hover tooltips on every toolbar button (frame ops incl. delete, New,
+      play), bilingual like the rest of the UI
+- [x] Sequence bar: full-width strip of frame thumbnails (live-updating,
+      active frame highlighted, click to jump, ＋ tile to add); panels saved
+      before it existed keep it at its default bottom position
+- [x] Preview ×4 / 1:1 toggle — 1:1 shows the cursor at its real on-screen
+      size (32×32, centered), also while the animation is playing
+- [x] Shortcut keys: B/E/I/H/S tools, 1/2/3 brush, ←/→ frames, N/D/Delete
+      frame ops; ? (or the ⌨ button) opens a bilingual cheat-sheet overlay;
+      all ignored while typing in a text field
+- [x] Local project list (pure frontend, no login): Save stores under the
+      current file name in a localStorage map; Projects ▾ dropdown lists,
+      loads (undoable) and deletes; the pre-v0.9 single-slot save migrates
+      in automatically and is left untouched
+- [x] "Cursor basics" intro at the top of the Guide: what .cur/.ani are,
+      why the hotspot matters, how to install an exported file
+- [x] Stop Motion placeholder panel (behavior to be defined by the project
+      owner; documents today's duplicate-frame workflow)
+- [x] Icon-only tool buttons (owner's pick, option A): PAINT/ERASER/PICK/
+      HOTSPOT/SELECT are monochrome inline SVGs (currentColor, so the active
+      black/white inversion recolors them); name + shortcut moved into the
+      bilingual tooltip, which also becomes the aria-label. Pixel-style icon
+      art comes with the whole-page styling pass later
+- [x] Collapsible Guide: every entry shows a short topic phrase with a native
+      `<details>` arrow and expands on click; tool entries carry the same
+      monochrome SVG icons as the Canvas toolbar (no more colored emoji)
+- [x] Topbar File menu: Save, Projects (fly-out submenu), Import, Export .cur,
+      Export .ani and New File collapsed into one dropdown; button ids are
+      unchanged so panel wiring stayed untouched; Esc / outside click closes
+- [ ] Topbar Tools menu — contents awaiting the owner's A/B answer
+      (panel show-hide toggles vs. just entry points like the cheat sheet)
+- [ ] Onion-skin previous-frame option / toggle
+- [ ] Whole-page styling pass (pixel-art theme) comes last, once the owner
+      picks a direction
 
 ## Installing a .cur / .ani to verify
 

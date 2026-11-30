@@ -37,8 +37,55 @@ body {
 .panel.dragging h2.drag-handle { cursor: grabbing; }
 
 #panel-guide { width: 240px; font-size: 13px; }
-#panel-guide ol { padding-left: 18px; margin: 0; }
-#panel-guide li { margin-bottom: 6px; }
+.guide-basics-title { font-weight: 700; margin: 0 0 4px; }
+.guide-basics { margin-bottom: 8px; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+/* collapsed-by-default guide entries: <details> provides the toggle arrow */
+.guide-item { margin-bottom: 4px; }
+.guide-item summary { cursor: pointer; font-weight: 600; }
+.guide-item summary .gi { vertical-align: -2px; margin-right: 3px; }
+.guide-item p { margin: 4px 0 6px 16px; font-weight: 400; }
+
+/* topbar dropdown menus (File now, Tools later) */
+.menu-wrap { position: relative; }
+.menu-list {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 30;
+  min-width: 150px;
+  background: #fff; border: 2px solid #000; border-radius: 6px; padding: 4px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.menu-list[hidden] { display: none; } /* display:flex would beat the hidden attr */
+.menu-list > button, .menu-list > span > button { width: 100%; text-align: left; }
+
+/* saved-projects list: flies out to the right of its File-menu row */
+#projects-wrap { position: relative; display: block; }
+#projects-list {
+  position: absolute; top: 0; left: calc(100% + 6px); z-index: 20;
+  min-width: 220px; max-height: 300px; overflow-y: auto;
+  background: #fff; border: 2px solid #000; border-radius: 6px; padding: 4px;
+}
+.projects-row { display: flex; gap: 4px; margin-bottom: 4px; }
+.projects-load { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.projects-empty { font-size: 12px; padding: 6px; color: #555; }
+
+/* shortcut cheat sheet overlay */
+#cheatsheet {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+}
+#cheatsheet[hidden] { display: none; }
+#cheatsheet-box {
+  background: #fff; border: 2px solid #000; border-radius: 6px;
+  padding: 12px 18px; max-width: 420px;
+}
+#cheatsheet-box h2 { margin: 0 0 8px; font-size: 16px; }
+#cheatsheet-box table { font-size: 13px; border-collapse: collapse; }
+#cheatsheet-box td { padding: 3px 10px 3px 0; vertical-align: top; }
+#cheatsheet-box td:first-child { font-family: Consolas, monospace; white-space: nowrap; }
+#cheatsheet-box p { font-size: 12px; color: #555; margin: 8px 0 0; }
+
+#panel-stopmotion { flex-basis: 100%; font-size: 13px; opacity: 0.75; }
+#panel-stopmotion p { margin: 0 0 6px; }
 
 .canvas-toolbar { display: flex; gap: 4px; align-items: center; margin-bottom: 6px; }
 #frame-label { font-size: 13px; margin-right: 6px; min-width: 80px; }
@@ -49,7 +96,12 @@ body {
   cursor: crosshair;
   touch-action: none; /* required for Pointer Events: blocks scroll gestures on the canvas */
 }
-.canvas-buttons { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.canvas-buttons { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+.tool-btn { padding: 5px 7px; }
+.tool-btn svg { display: block; }
+.brush-group { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; }
+.brush-label { font-size: 12px; }
+.brush-btn { padding: 4px 8px; min-width: 26px; }
 
 button { padding: 4px 10px; cursor: pointer; }
 button.active { background: #000; color: #fff; }
@@ -102,3 +154,30 @@ button:disabled { opacity: 0.4; cursor: default; }
   margin-bottom: 8px;
 }
 #panel-preview label { font-size: 13px; display: block; margin-bottom: 6px; }
+.preview-size { display: flex; gap: 4px; margin-bottom: 8px; }
+.preview-size button { padding: 2px 8px; font-size: 12px; }
+
+/* Sequence bar: a full-width strip of frame thumbnails */
+#panel-sequence { flex-basis: 100%; }
+#seq-strip { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+/* button.seq-tile outweighs the global button.active (black) background,
+   so the checkerboard stays visible behind the active frame's thumbnail */
+button.seq-tile {
+  padding: 0;
+  border: 2px solid #888;
+  width: 68px; height: 68px;
+  position: relative;
+  /* same checkerboard as the preview, so transparency reads the same way */
+  background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
+}
+.seq-tile canvas { width: 64px; height: 64px; image-rendering: pixelated; display: block; }
+.seq-tile.active { border-color: #0066ff; outline: 2px solid #0066ff; }
+.seq-tile span {
+  position: absolute; right: 1px; bottom: 1px;
+  font-size: 11px; line-height: 1;
+  color: #000; /* button.active would turn inherited text white-on-white */
+  background: rgba(255,255,255,0.85);
+  padding: 1px 3px;
+  pointer-events: none;
+}
+button.seq-add { display: flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; }

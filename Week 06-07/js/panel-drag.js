@@ -8,10 +8,14 @@ export function initPanelDrag() {
   // restore the previous arrangement
   const saved = JSON.parse(localStorage.getItem(KEY) || "null");
   if (Array.isArray(saved)) {
+    // panels added in a version newer than the saved order (not listed in it)
+    // keep their default position at the end, instead of ending up first
+    const rest = [...container.querySelectorAll(".panel")].filter((p) => !saved.includes(p.id));
     for (const id of saved) {
       const panel = document.getElementById(id);
       if (panel) container.appendChild(panel);
     }
+    for (const p of rest) container.appendChild(p);
   }
 
   const saveOrder = () => {

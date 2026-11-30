@@ -13,8 +13,8 @@ class AppState extends EventTarget {
     this.activeFrame = 0;
     this.currentColor = [0, 0, 0, 255]; // RGBA
     this.usedColors = [];   // recent colors: last painted first, max 8
-    this.tool = "paint";    // "paint" | "pick" | "hotspot" | "select"
-    this.solid = true;      // true = paint current color, false = erase (Transp)
+    this.tool = "paint";    // "paint" | "eraser" | "pick" | "hotspot" | "select"
+    this.brushSize = 1;     // 1–3 px square, shared by PAINT and ERASER; a UI preference, not project data
     this.hotspot = [0, 0];  // cursor hotspot (click point), written into .cur exports
     this.msPerFrame = 120;  // per-frame duration in ms: shared by preview playback and .ani export
     this.projectName = "";
@@ -96,16 +96,28 @@ class AppState extends EventTarget {
   }
 
   setPixel(x, y) {
-    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return;
-    const i = (y * SIZE + x) * 4;
+    // Brush: a brushSize×brushSize square. Odd sizes center on the clicked
+    // cell; the even size (2) extends right/down from it.
+    const off = Math.floor((this.brushSize - 1) / 2);
+    const erase = this.tool === "eraser";
+    const [r, g, b, a] = this.currentColor;
     const p = this.pixels;
-    if (this.solid) {
-      const [r, g, b, a] = this.currentColor;
-      p[i] = r; p[i + 1] = g; p[i + 2] = b; p[i + 3] = a;
-      this.#recordUsed(); // "used" = actually painted with (erase/pick don't count)
-    } else {
-      p[i] = p[i + 1] = p[i + 2] = p[i + 3] = 0; // Transp = erase
+    let touched = false;
+    for (let dy = 0; dy < this.brushSize; dy++) {
+      for (let dx = 0; dx < this.brushSize; dx++) {
+        const tx = x - off + dx, ty = y - off + dy;
+        if (tx < 0 || ty < 0 || tx >= SIZE || ty >= SIZE) continue;
+        const i = (ty * SIZE + tx) * 4;
+        if (erase) {
+          p[i] = p[i + 1] = p[i + 2] = p[i + 3] = 0;
+        } else {
+          p[i] = r; p[i + 1] = g; p[i + 2] = b; p[i + 3] = a;
+        }
+        touched = true;
+      }
     }
+    if (!touched) return; // whole brush square off-canvas
+    if (!erase) this.#recordUsed(); // "used" = actually painted with (erase/pick don't count)
     this.#emit("pixels");
   }
 
@@ -175,9 +187,9 @@ class AppState extends EventTarget {
     this.#emit("tool");
   }
 
-  setSolid(solid) {
-    this.solid = solid;
-    this.#emit("tool");
+  setBrushSize(n) {
+    this.brushSize = Math.max(1, Math.min(3, n | 0));
+    this.#emit("tool"); // tool buttons and brush buttons share one sync event
   }
 
   // Record the current color into the recent row: dedupe, insert first, keep 8.
@@ -222,22 +234,34 @@ class AppState extends EventTarget {
     this.#emit("timing");
   }
 
-  // ---- project save/load (localStorage; frames stored as plain arrays in JSON) ----
-  save() {
-    const data = {
+  // ---- project save/load ----
+  // Multi-slot localStorage, Excalidraw-style: "anicur-projects" holds a
+  // {name: projectData} map (pure frontend, no login, no server). The pre-v0.9
+  // single-slot "anicur-project" key is migrated in on first read and left in
+  // place, so downgrading never loses data.
+  #readStore() {
+    const store = JSON.parse(localStorage.getItem("anicur-projects") || "{}");
+    const legacy = localStorage.getItem("anicur-project");
+    if (legacy && !Object.keys(store).length) {
+      const data = JSON.parse(legacy);
+      store[data.name || "untitled"] = data;
+      localStorage.setItem("anicur-projects", JSON.stringify(store));
+    }
+    return store;
+  }
+
+  #projectData() {
+    return {
       name: this.projectName,
       frames: this.frames.map((f) => Array.from(f)),
       hotspot: this.hotspot,
       msPerFrame: this.msPerFrame,
       usedColors: this.usedColors,
+      savedAt: Date.now(),
     };
-    localStorage.setItem("anicur-project", JSON.stringify(data));
   }
 
-  load() {
-    const raw = localStorage.getItem("anicur-project");
-    if (!raw) return false;
-    const data = JSON.parse(raw);
+  #applyProject(data) {
     this.projectName = data.name || "";
     this.frames = data.frames.map((a) => new Uint8ClampedArray(a));
     this.hotspot = data.hotspot || [0, 0]; // older saves don't have this field
@@ -247,6 +271,45 @@ class AppState extends EventTarget {
     this.#emit("frames");
     this.#emit("timing"); // sync the ms/frame input to the restored value
     this.#emit("used");
+  }
+
+  /** Save under the current project name ("untitled" when blank). */
+  save() {
+    if (!this.projectName) this.projectName = "untitled";
+    const store = this.#readStore();
+    store[this.projectName] = this.#projectData();
+    localStorage.setItem("anicur-projects", JSON.stringify(store));
+    this.#emit("projects");
+    return this.projectName;
+  }
+
+  /** Saved projects, newest first: [{name, savedAt}] */
+  listProjects() {
+    return Object.values(this.#readStore())
+      .map((d) => ({ name: d.name || "untitled", savedAt: d.savedAt || 0 }))
+      .sort((a, b) => b.savedAt - a.savedAt);
+  }
+
+  loadProject(name) {
+    const data = this.#readStore()[name];
+    if (!data) return false;
+    this.checkpoint(); // loading replaces the artwork — make it undoable
+    this.#applyProject(data);
+    return true;
+  }
+
+  deleteProject(name) {
+    const store = this.#readStore();
+    delete store[name];
+    localStorage.setItem("anicur-projects", JSON.stringify(store));
+    this.#emit("projects");
+  }
+
+  /** Startup restore: most recently saved project, if any. */
+  load() {
+    const latest = this.listProjects()[0];
+    if (!latest) return false;
+    this.#applyProject(this.#readStore()[latest.name]);
     return true;
   }
 

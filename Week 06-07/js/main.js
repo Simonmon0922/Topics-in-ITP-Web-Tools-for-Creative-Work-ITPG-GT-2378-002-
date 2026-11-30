@@ -5,6 +5,7 @@ import { initCanvasPanel } from "./canvas-panel.js";
 import { initFrames } from "./frames.js";
 import { initColorsPanel } from "./colors-panel.js";
 import { initPreviewPanel } from "./preview-panel.js";
+import { initSequencePanel } from "./sequence-panel.js";
 import { initPanelDrag } from "./panel-drag.js";
 import { encodeCur } from "./encoder/cur.js";
 import { encodeAni } from "./encoder/ani.js";
@@ -21,8 +22,11 @@ function applyI18n() {
   document.documentElement.lang = lang === "zh" ? "zh" : "en";
   for (const el of document.querySelectorAll("[data-i18n]"))
     el.textContent = t(lang, el.dataset.i18n);
-  for (const el of document.querySelectorAll("[data-i18n-title]"))
+  for (const el of document.querySelectorAll("[data-i18n-title]")) {
     el.title = t(lang, el.dataset.i18nTitle);
+    // icon-only buttons have no text: the tooltip doubles as the accessible name
+    if (!el.textContent.trim()) el.setAttribute("aria-label", el.title);
+  }
   for (const el of document.querySelectorAll("[data-i18n-placeholder]"))
     el.placeholder = t(lang, el.dataset.i18nPlaceholder);
   document.getElementById("btn-lang").textContent = t(lang, "langBtn");
@@ -41,8 +45,108 @@ nameInput.addEventListener("change", () => {
 });
 
 document.getElementById("btn-save").addEventListener("click", () => {
-  state.save();
-  alert(t(state.lang, "savedAlert"));
+  const name = state.save();
+  nameInput.value = name; // a blank name becomes "untitled" on save
+  alert(t(state.lang, "savedAlert").replace("{name}", name));
+});
+
+// ---- saved-projects dropdown ----
+const btnProjects = document.getElementById("btn-projects");
+const projectsList = document.getElementById("projects-list");
+
+function renderProjects() {
+  projectsList.textContent = "";
+  const projects = state.listProjects();
+  if (!projects.length) {
+    const empty = document.createElement("div");
+    empty.className = "projects-empty";
+    empty.textContent = t(state.lang, "projectsEmpty");
+    projectsList.appendChild(empty);
+    return;
+  }
+  for (const { name } of projects) {
+    const row = document.createElement("div");
+    row.className = "projects-row";
+    const load = document.createElement("button");
+    load.className = "projects-load";
+    load.textContent = name;
+    load.title = t(state.lang, "projectsLoadTitle");
+    load.addEventListener("click", () => {
+      state.loadProject(name);
+      nameInput.value = state.projectName;
+      projectsList.hidden = true;
+    });
+    const del = document.createElement("button");
+    del.className = "projects-del";
+    del.textContent = "✕";
+    del.title = t(state.lang, "projectsDelTitle");
+    del.addEventListener("click", () => {
+      if (confirm(t(state.lang, "projectsDelConfirm").replace("{name}", name)))
+        state.deleteProject(name);
+    });
+    row.append(load, del);
+    projectsList.appendChild(row);
+  }
+}
+
+btnProjects.addEventListener("click", () => {
+  projectsList.hidden = !projectsList.hidden;
+  if (!projectsList.hidden) renderProjects();
+});
+state.addEventListener("projects", renderProjects);
+// click anywhere else closes the dropdown
+window.addEventListener("pointerdown", (e) => {
+  if (!projectsList.hidden && !document.getElementById("projects-wrap").contains(e.target))
+    projectsList.hidden = true;
+});
+
+// ---- File menu ----
+const fileMenu = document.getElementById("file-menu");
+document.getElementById("btn-file").addEventListener("click", () => {
+  fileMenu.hidden = !fileMenu.hidden;
+});
+// choosing an action closes the menu; btn-projects stays (it opens the fly-out)
+// and so does a projects ✕ (its confirm dialog shouldn't yank the menu away)
+fileMenu.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.id === "btn-projects" || b.classList.contains("projects-del")) return;
+  fileMenu.hidden = true;
+});
+window.addEventListener("pointerdown", (e) => {
+  if (!fileMenu.hidden && !document.getElementById("file-wrap").contains(e.target))
+    fileMenu.hidden = true;
+});
+
+// ---- shortcut keys + cheat sheet ----
+const cheatsheet = document.getElementById("cheatsheet");
+const toggleCheatsheet = () => { cheatsheet.hidden = !cheatsheet.hidden; };
+document.getElementById("btn-keys").addEventListener("click", toggleCheatsheet);
+cheatsheet.addEventListener("click", (e) => {
+  if (e.target === cheatsheet) toggleCheatsheet(); // click outside the box closes
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return; // never steal keys from text fields
+  if (e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl combos live elsewhere
+  switch (e.key) {
+    case "?": toggleCheatsheet(); return;
+    case "Escape":
+      if (!cheatsheet.hidden) toggleCheatsheet();
+      fileMenu.hidden = true;
+      projectsList.hidden = true;
+      return;
+    case "b": case "B": state.setTool("paint"); return;
+    case "e": case "E": state.setTool("eraser"); return;
+    case "i": case "I": state.setTool("pick"); return;
+    case "h": case "H": state.setTool("hotspot"); return;
+    case "s": case "S": state.setTool("select"); return;
+    case "1": case "2": case "3": state.setBrushSize(Number(e.key)); return;
+    case "ArrowLeft": e.preventDefault(); state.setActive(state.activeFrame - 1); return;
+    case "ArrowRight": e.preventDefault(); state.setActive(state.activeFrame + 1); return;
+    case "n": case "N": state.addFrame(); return;
+    case "d": case "D": state.dupFrame(); return;
+    case "Delete": state.deleteFrame(); return;
+  }
 });
 
 // ---- undo / redo ----
@@ -120,6 +224,7 @@ initCanvasPanel();
 initFrames();
 initColorsPanel();
 initPreviewPanel();
+initSequencePanel();
 initPanelDrag();
 
 // try to restore the previous project on startup

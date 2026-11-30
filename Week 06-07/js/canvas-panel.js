@@ -197,31 +197,31 @@ canvas.addEventListener("pointerup", () => {
 
 // ---- tool buttons ----
 const btnPaint = document.getElementById("btn-paint");
+const btnEraser = document.getElementById("btn-eraser");
 const btnPick = document.getElementById("btn-pick");
 const btnHotspot = document.getElementById("btn-hotspot");
 const btnSelect = document.getElementById("btn-select");
 const btnCopy = document.getElementById("btn-copy");
 const btnPaste = document.getElementById("btn-paste");
-const btnTransp = document.getElementById("btn-transp");
-const btnSolid = document.getElementById("btn-solid");
+const brushBtns = [1, 2, 3].map((n) => document.getElementById(`brush-${n}`));
 
 btnPaint.addEventListener("click", () => state.setTool("paint"));
+btnEraser.addEventListener("click", () => state.setTool("eraser"));
 btnPick.addEventListener("click", () => state.setTool("pick"));
 btnHotspot.addEventListener("click", () => state.setTool("hotspot"));
 btnSelect.addEventListener("click", () => state.setTool("select"));
 btnCopy.addEventListener("click", copySelection);
 btnPaste.addEventListener("click", startPaste);
 
-btnTransp.addEventListener("click", () => state.setSolid(false));
-btnSolid.addEventListener("click", () => state.setSolid(true));
+brushBtns.forEach((b, i) => b.addEventListener("click", () => state.setBrushSize(i + 1)));
 
 function syncButtons() {
   btnPaint.classList.toggle("active", state.tool === "paint");
+  btnEraser.classList.toggle("active", state.tool === "eraser");
   btnPick.classList.toggle("active", state.tool === "pick");
   btnHotspot.classList.toggle("active", state.tool === "hotspot");
   btnSelect.classList.toggle("active", state.tool === "select");
-  btnSolid.classList.toggle("active", state.solid);
-  btnTransp.classList.toggle("active", !state.solid);
+  brushBtns.forEach((b, i) => b.classList.toggle("active", state.brushSize === i + 1));
   // leaving the select tool drops the marquee (the clipboard is kept, so you
   // can still Paste later — it re-enters select mode by itself)
   if (state.tool !== "select") clearSelectionUI();
