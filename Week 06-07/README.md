@@ -94,11 +94,12 @@ state and listen for its events.
 - [x] Topbar Tools menu (owner's pick, option A): show/hide toggles for the
       Guide and Sequence panels (✓ marks visible; choice saved as an app
       preference) + the ⌨ shortcuts entry moved in from the top bar
-- [x] "Stop motion & animated cursors" Guide group (replaces the Stop Motion
-      placeholder panel): one-line summary (animated cursor = still frames +
-      playback speed) + collapsible entries on still frames, frame rate,
-      persistence of vision, onion skin, and how each concept maps onto the
-      Canvas / Sequence / Preview / .ani export modules
+- [x] "Stop motion & animated cursors" Guide entry (replaces the Stop Motion
+      placeholder panel; owner placed it right below "What .cur/.ani are" in
+      Cursor basics): expands into a one-line summary (animated cursor =
+      still frames + playback speed) + collapsible sub-entries on still
+      frames, frame rate, persistence of vision, onion skin, and how each
+      concept maps onto the Canvas / Sequence / Preview / .ani export modules
 - [ ] Onion-skin previous-frame option / toggle
 - [ ] Whole-page styling pass (pixel-art theme) comes last, once the owner
       picks a direction

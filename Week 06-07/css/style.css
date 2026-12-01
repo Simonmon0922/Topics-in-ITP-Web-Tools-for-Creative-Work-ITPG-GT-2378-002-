@@ -44,6 +44,8 @@ body {
 .guide-item summary { cursor: pointer; font-weight: 600; }
 .guide-item summary .gi { vertical-align: -2px; margin-right: 3px; }
 .guide-item p { margin: 4px 0 6px 16px; font-weight: 400; }
+/* stop-motion entry: sub-entries indent like a .guide-item's body text */
+.guide-sub { margin: 4px 0 6px 16px; }
 .guide-lead { margin: 0 0 6px; } /* one-line summary above the stop-motion entries */
 
 /* topbar dropdown menus (File now, Tools later) */
