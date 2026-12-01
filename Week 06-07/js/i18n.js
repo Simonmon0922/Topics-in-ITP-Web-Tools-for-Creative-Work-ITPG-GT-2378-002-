@@ -28,7 +28,6 @@ export const STRINGS = {
     newTitle: "Clear everything and start a new project",
     tools: "Tools ▾",
     toolsTitle: "Show or hide panels; keyboard shortcuts",
-    toolsStopmo: "Stop Motion",
     keysLabel: "⌨ Shortcuts",
     langBtn: "中文", // shows the language the button switches TO
 
@@ -74,6 +73,21 @@ export const STRINGS = {
     guideS11: "Reorder panels",
     guide11: "Hold a panel's title to drag it left/right and reorder the panels",
 
+    stopmoGuideTitle: "Stop motion & animated cursors",
+    stopmoLead: "An animated cursor = a set of still frames + a playback speed, looping in order.",
+    smS1: "What stop motion is",
+    sm1: "Play still pictures quickly, one after another, and the still image starts to \"move\" — an animated cursor works on exactly the same principle",
+    smS2: "Still frames",
+    sm2: "Each still picture is one frame. Change only a little between frames and the motion looks smooth; the finer the motion, the more frames you need",
+    smS3: "Frame rate (speed)",
+    sm3: "How many frames play per second: faster switching looks smoother, slower feels choppier. A cursor doesn't need many — a few looping frames are enough; set the speed with the Preview panel's ms/frame (smaller = faster, one value shared by all frames)",
+    smS4: "Persistence of vision",
+    sm4: "Your eye holds each picture for a split second after it's gone, so quickly switched stills blend into motion in your brain — this is why stop motion works at all",
+    smS5: "Onion skin",
+    sm5: "Overlaying a neighboring frame translucently on the canvas, so you draw the next frame against the last one and keep the change between frames under control. Built into this tool: the translucent pixels on the canvas are the next frame's onion skin",
+    smS6: "How this tool maps to it",
+    sm6: "Canvas: paint one frame = one still picture. Sequence bar: all frames laid out in order — that order is the playback order. Preview: watch it move and tune ms/frame. Export .ani: packs the frames + speed into an animated cursor (.cur exports a single still frame instead)",
+
     canvasTitle: "Canvas",
     frameLabel: "Frame {i}/{n}",
     prevTitle: "Previous frame",
@@ -113,9 +127,6 @@ export const STRINGS = {
     sequenceTitle: "Sequence",
     seqTileTitle: "Jump to frame {i}",
 
-    stopmoTitle: "Stop Motion 🎬 (placeholder)",
-    stopmo1: "This block is a placeholder — its exact behavior is still being defined.",
-    stopmo2: "Today's stop-motion workflow: ⧉ duplicate the current frame → tweak the copy → repeat; set the speed with ms/frame in Preview and watch it with ▶ Loop.",
 
     savedAlert: "Saved \"{name}\" to this browser (Projects ▾ to load it back)",
     importFailed: "Import failed: ",
@@ -146,7 +157,6 @@ export const STRINGS = {
     newTitle: "清空全部内容并新建项目",
     tools: "工具 ▾",
     toolsTitle: "显示/隐藏面板；键盘快捷键",
-    toolsStopmo: "定格动画",
     keysLabel: "⌨ 快捷键",
     langBtn: "EN",
 
@@ -192,6 +202,21 @@ export const STRINGS = {
     guideS11: "面板排序",
     guide11: "按住面板标题左右拖动，可以调整面板顺序",
 
+    stopmoGuideTitle: "定格动画与动态鼠标",
+    stopmoLead: "动态鼠标 = 一组定格帧 + 播放速度，按顺序循环播放。",
+    smS1: "什么是定格动画",
+    sm1: "把一张张「静止的画面」按顺序快速播放，静止的画就「动」起来了——动态鼠标用的正是同一个原理",
+    smS2: "定格帧",
+    sm2: "每一张静止画面叫一帧。每帧只改一点点，动作就顺；动作越细，需要的帧越多",
+    smS3: "帧率（播放速度）",
+    sm3: "一秒钟播几帧：切换得越快越流畅，越慢越有「顿挫感」。鼠标动画不需要很多帧——几帧循环就够了；速度在预览面板的「毫秒/帧」里调（数字越小播得越快，所有帧共用这一个值）",
+    smS4: "视觉暂留",
+    sm4: "眼睛会把刚看到的画面多「留」一瞬，快速切换的静止图就被大脑连成了运动——定格动画能成立，靠的就是它",
+    smS5: "洋葱皮",
+    sm5: "把相邻的一帧半透明地叠在当前画布上，对着上一帧画下一帧，帧与帧之间的变化才好控制。本工具自带：画布上半透明的像素就是下一帧的洋葱皮",
+    smS6: "和本工具的对应",
+    sm6: "画布：画一帧 = 一张定格画面。序列条：所有帧按顺序排好——这个顺序就是播放顺序。预览：提前看动起来的效果、调「毫秒/帧」。导出 .ani：把这串帧 + 播放速度打包成动态鼠标（导出 .cur 则是单帧静态鼠标）",
+
     canvasTitle: "画布",
     frameLabel: "第 {i}/{n} 帧",
     prevTitle: "上一帧",
@@ -231,9 +256,6 @@ export const STRINGS = {
     sequenceTitle: "序列",
     seqTileTitle: "跳到第 {i} 帧",
 
-    stopmoTitle: "定格动画 🎬（占位）",
-    stopmo1: "此区块为占位示意——具体行为待定义后填实。",
-    stopmo2: "当前的定格动画画法：⧉ 复制当前帧 → 在复制出的帧上微调 → 重复；在预览面板调「毫秒/帧」，用 ▶ 循环查看效果。",
 
     savedAlert: "已把「{name}」保存到本浏览器（点「项目 ▾」可载入）",
     importFailed: "导入失败：",

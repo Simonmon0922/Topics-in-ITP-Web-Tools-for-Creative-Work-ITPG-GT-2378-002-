@@ -40,7 +40,6 @@
       <div id="tools-menu" class="menu-list" hidden>
         <button class="panel-toggle" data-panel="panel-guide"><span class="mi-check">✓</span> <span data-i18n="guideTitle">Guide</span></button>
         <button class="panel-toggle" data-panel="panel-sequence"><span class="mi-check">✓</span> <span data-i18n="sequenceTitle">Sequence</span></button>
-        <button class="panel-toggle" data-panel="panel-stopmotion"><span class="mi-check">✓</span> <span data-i18n="toolsStopmo">Stop Motion</span></button>
         <button id="btn-keys" title="Keyboard shortcuts (?)" data-i18n-title="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
       </div>
     </span>
@@ -79,6 +78,19 @@
         <details class="guide-item"><summary><span data-i18n="basicsS1">What .cur / .ani are</span></summary><p data-i18n="basics1">A Windows cursor is a small image file: .cur is a single still image, .ani plays several frames in a loop — exactly the frames you draw here</p></details>
         <details class="guide-item"><summary><span data-i18n="basicsS2">The hotspot</span></summary><p data-i18n="basics2">The hotspot (red cross) is the single pixel that actually clicks. Put it on the tip of your arrow/pen — if it's wrong, every click lands offset</p></details>
         <details class="guide-item"><summary><span data-i18n="basicsS3">Installing an exported cursor</span></summary><p data-i18n="basics3">To use an exported file: Windows Settings → Mouse → Additional mouse settings → Pointers tab → pick a role → Browse → choose your .cur/.ani → Apply</p></details>
+      </div>
+      <!-- Stop-motion group (owner's request, replaces the Stop Motion placeholder
+           panel): why a cursor animation is stop motion, then how the concepts map
+           onto this tool's own modules. -->
+      <p class="guide-basics-title" data-i18n="stopmoGuideTitle">Stop motion &amp; animated cursors</p>
+      <div class="guide-basics">
+        <p class="guide-lead" data-i18n="stopmoLead">An animated cursor = a set of still frames + a playback speed, looping in order.</p>
+        <details class="guide-item"><summary><span data-i18n="smS1">What stop motion is</span></summary><p data-i18n="sm1">Play still pictures quickly, one after another, and the still image starts to "move" — an animated cursor works on exactly the same principle</p></details>
+        <details class="guide-item"><summary><span data-i18n="smS2">Still frames</span></summary><p data-i18n="sm2">Each still picture is one frame. Change only a little between frames and the motion looks smooth; the finer the motion, the more frames you need</p></details>
+        <details class="guide-item"><summary><span data-i18n="smS3">Frame rate (speed)</span></summary><p data-i18n="sm3">How many frames play per second: faster switching looks smoother, slower feels choppier. A cursor doesn't need many — a few looping frames are enough; set the speed with the Preview panel's ms/frame (smaller = faster, one value shared by all frames)</p></details>
+        <details class="guide-item"><summary><span data-i18n="smS4">Persistence of vision</span></summary><p data-i18n="sm4">Your eye holds each picture for a split second after it's gone, so quickly switched stills blend into motion in your brain — this is why stop motion works at all</p></details>
+        <details class="guide-item"><summary><span data-i18n="smS5">Onion skin</span></summary><p data-i18n="sm5">Overlaying a neighboring frame translucently on the canvas, so you draw the next frame against the last one and keep the change between frames under control. Built into this tool: the translucent pixels on the canvas are the next frame's onion skin</p></details>
+        <details class="guide-item"><summary><span data-i18n="smS6">How this tool maps to it</span></summary><p data-i18n="sm6">Canvas: paint one frame = one still picture. Sequence bar: all frames laid out in order — that order is the playback order. Preview: watch it move and tune ms/frame. Export .ani: packs the frames + speed into an animated cursor (.cur exports a single still frame instead)</p></details>
       </div>
       <div class="guide-list">
         <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg><span data-i18n="guideS1">Paint &amp; pick colors</span></summary><p data-i18n="guide1">Left-click on the canvas to paint (PAINT, the pencil) or pick a color (PICK, the dropper)</p></details>
@@ -158,12 +170,6 @@
       <div id="seq-strip"></div>
     </section>
 
-    <!-- Stop motion: placeholder block — behavior to be defined by the project owner -->
-    <section class="panel" id="panel-stopmotion">
-      <h2 data-i18n="stopmoTitle">Stop Motion 🎬 (placeholder)</h2>
-      <p data-i18n="stopmo1">This block is a placeholder — its exact behavior is still being defined.</p>
-      <p data-i18n="stopmo2">Today's stop-motion workflow: ⧉ duplicate the current frame → tweak the copy → repeat; set the speed with ms/frame in Preview and watch it with ▶ Loop.</p>
-    </section>
   </main>
 
   <script type="module" src="js/main.js"></script>

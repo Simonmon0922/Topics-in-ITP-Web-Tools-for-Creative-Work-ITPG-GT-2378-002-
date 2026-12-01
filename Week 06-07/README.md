@@ -79,8 +79,7 @@ state and listen for its events.
       in automatically and is left untouched
 - [x] "Cursor basics" intro at the top of the Guide: what .cur/.ani are,
       why the hotspot matters, how to install an exported file
-- [x] Stop Motion placeholder panel (behavior to be defined by the project
-      owner; documents today's duplicate-frame workflow)
+- [x] ~~Stop Motion placeholder panel~~ → folded into the Guide (see below)
 - [x] Icon-only tool buttons (owner's pick, option A): PAINT/ERASER/PICK/
       HOTSPOT/SELECT are monochrome inline SVGs (currentColor, so the active
       black/white inversion recolors them); name + shortcut moved into the
@@ -93,8 +92,13 @@ state and listen for its events.
       Export .ani and New File collapsed into one dropdown; button ids are
       unchanged so panel wiring stayed untouched; Esc / outside click closes
 - [x] Topbar Tools menu (owner's pick, option A): show/hide toggles for the
-      Guide, Sequence and Stop Motion panels (✓ marks visible; choice saved as
-      an app preference) + the ⌨ shortcuts entry moved in from the top bar
+      Guide and Sequence panels (✓ marks visible; choice saved as an app
+      preference) + the ⌨ shortcuts entry moved in from the top bar
+- [x] "Stop motion & animated cursors" Guide group (replaces the Stop Motion
+      placeholder panel): one-line summary (animated cursor = still frames +
+      playback speed) + collapsible entries on still frames, frame rate,
+      persistence of vision, onion skin, and how each concept maps onto the
+      Canvas / Sequence / Preview / .ani export modules
 - [ ] Onion-skin previous-frame option / toggle
 - [ ] Whole-page styling pass (pixel-art theme) comes last, once the owner
       picks a direction

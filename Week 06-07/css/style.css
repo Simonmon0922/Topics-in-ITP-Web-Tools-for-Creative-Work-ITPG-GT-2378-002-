@@ -44,6 +44,7 @@ body {
 .guide-item summary { cursor: pointer; font-weight: 600; }
 .guide-item summary .gi { vertical-align: -2px; margin-right: 3px; }
 .guide-item p { margin: 4px 0 6px 16px; font-weight: 400; }
+.guide-lead { margin: 0 0 6px; } /* one-line summary above the stop-motion entries */
 
 /* topbar dropdown menus (File now, Tools later) */
 .menu-wrap { position: relative; }
@@ -86,9 +87,6 @@ body {
 #cheatsheet-box td { padding: 3px 10px 3px 0; vertical-align: top; }
 #cheatsheet-box td:first-child { font-family: Consolas, monospace; white-space: nowrap; }
 #cheatsheet-box p { font-size: 12px; color: #555; margin: 8px 0 0; }
-
-#panel-stopmotion { flex-basis: 100%; font-size: 13px; opacity: 0.75; }
-#panel-stopmotion p { margin: 0 0 6px; }
 
 .canvas-toolbar { display: flex; gap: 4px; align-items: center; margin-bottom: 6px; }
 #frame-label { font-size: 13px; margin-right: 6px; min-width: 80px; }
