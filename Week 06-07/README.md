@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.10.1)
+# AniCur — DIY Animated Cursor Editor (v0.10.3)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -134,6 +134,23 @@ state and listen for its events.
       much richer: 12 hue-shifting hard-stop bands per theme, brightness
       peaking at the tower-tops zone and darkening again through the city
       mass so silhouettes stay subtle. Static by design (no animation)
+- [x] Reference-art backdrop + translucent panels (v0.10.3, per the owner's
+      mockup): the page background is now the owner's three reference images
+      (`assets/bg-*.{jpg,png}`, compressed; the amber one is vector-style
+      art pixelated by storing it at a coarse 220px grid and upscaling with
+      `image-rendering: pixelated`; the pink one is one static frame of an
+      animated GIF) on a fixed `body::before` layer, dimmed by a per-theme
+      overlay and blurred 2.5px so panels stay readable. Panels became
+      translucent (82% fill; the Sequence bar 68%, the cheat-sheet 94%),
+      which forced a border rework: the fill is now the element's own
+      background and the border is an opaque staircase RING on `::before`
+      (one `polygon(evenodd, outer…, inner…)` clip), so corner steps are
+      genuinely border-colored. Border "glints": the ring base is a dimmed
+      border tone and the bright accent appears only in seeded-random
+      segments (two repeating-linear-gradients — deterministic, so the
+      pattern never changes between reloads). Buttons keep opaque fills but
+      their fill is clipped by a parallel staircase, making the 2px border
+      uniform through the corners
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify
