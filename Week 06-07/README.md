@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.10)
+# AniCur — DIY Animated Cursor Editor (v0.10.1)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -116,6 +116,19 @@ state and listen for its events.
       Logo renamed to MOuse7. No CJK pixel font on purpose: headings use a
       monospace stack for the retro look, Chinese falls back to the system
       font and stays readable
+- [x] Stepped pixel corners + richer background (v0.10.1): panels, the
+      cheat-sheet and buttons swap their square corners for 3px staircase
+      steps (clip-path polygon + a ::before fill inset by the border width;
+      drop-shadow instead of box-shadow because filters apply after clipping,
+      so the shadow follows the steps). Dropdown menus deliberately keep
+      square corners — the Projects fly-out pokes outside its parent menu and
+      a clip-path would cut it off; sequence thumbnails opt out too. The page
+      background gains two original pixel-art SVG layers over the banded
+      gradient: a dark city skyline with lit windows and roof beacons
+      (repeat-x along the bottom) and faint stepped smoke clouds (repeat-x
+      near the top), colored per theme and generated as data URIs — original
+      rect-grid art, not copies of the owner's reference images, which only
+      informed the palette and the idea. Static by design (no animation)
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify
