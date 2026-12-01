@@ -157,32 +157,31 @@ window.addEventListener("pointerdown", (e) => {
 applyPanelVisibility(loadHiddenPanels());
 
 // ---- Style menu: three pixel themes (v0.10) ----
-// Pure presentation: CSS variables keyed off body[data-theme]; nothing in
-// state reacts to it, so it's an app preference like language and hidden panels.
+// Theme lives in state like lang: this listener updates body[data-theme]
+// FIRST (registered before panel init), then canvas-panel's own "theme"
+// listener repaints and reads the new CSS variables.
 const themeMenu = document.getElementById("theme-menu");
-const THEME_KEY = "anicur-theme";
-const THEMES = ["teal", "amber", "pink"];
-function applyTheme(name) {
-  document.body.dataset.theme = name;
+function applyTheme() {
+  document.body.dataset.theme = state.theme;
   for (const b of themeMenu.querySelectorAll(".theme-pick"))
-    b.classList.toggle("on", b.dataset.theme === name);
+    b.classList.toggle("on", b.dataset.theme === state.theme);
 }
+state.addEventListener("theme", applyTheme);
 document.getElementById("btn-theme").addEventListener("click", () => {
   themeMenu.hidden = !themeMenu.hidden;
 });
 themeMenu.addEventListener("click", (e) => {
   const b = e.target.closest("button.theme-pick");
   if (!b) return;
-  localStorage.setItem(THEME_KEY, b.dataset.theme);
-  applyTheme(b.dataset.theme);
+  state.setTheme(b.dataset.theme);
   themeMenu.hidden = true; // a radio pick: choosing closes the menu
 });
 window.addEventListener("pointerdown", (e) => {
   if (!themeMenu.hidden && !document.getElementById("theme-wrap").contains(e.target))
     themeMenu.hidden = true;
 });
-const savedTheme = localStorage.getItem(THEME_KEY);
-applyTheme(THEMES.includes(savedTheme) ? savedTheme : "teal");
+if (!["teal", "amber", "pink"].includes(state.theme)) state.theme = "teal";
+applyTheme();
 
 // ---- shortcut keys + cheat sheet ----
 const cheatsheet = document.getElementById("cheatsheet");

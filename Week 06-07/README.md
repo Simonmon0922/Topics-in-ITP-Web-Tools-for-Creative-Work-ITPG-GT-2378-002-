@@ -108,8 +108,12 @@ state and listen for its events.
       top-right Style ▾ menu (saved as an app preference); banded-gradient
       page background, square 3px borders + hard-offset shadows, aliased
       (crispEdges) icons, themed topbar/panels distinct from the backdrop.
-      Canvas and Preview CONTENT stay theme-independent by design. Logo
-      renamed to MOuse7. No CJK pixel font on purpose: headings use a
+      The transparency checkerboards (Canvas / Preview / Sequence) take a
+      pale low-saturation theme tint (--board-a/--board-b; the canvas reads
+      them at render time and repaints on the state "theme" event) — display
+      only: exports read state.frames, never canvas pixels, so .cur/.ani
+      transparency is untouched. Drawn artwork itself is never recolored.
+      Logo renamed to MOuse7. No CJK pixel font on purpose: headings use a
       monospace stack for the retro look, Chinese falls back to the system
       font and stays readable
 - [ ] Onion-skin previous-frame option / toggle

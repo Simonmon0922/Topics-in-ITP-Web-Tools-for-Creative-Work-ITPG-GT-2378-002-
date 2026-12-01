@@ -21,6 +21,9 @@ class AppState extends EventTarget {
     // UI language ("en" | "zh") — an app preference, not project data: it has
     // its own localStorage key and is never part of project save/undo.
     this.lang = localStorage.getItem("anicur-lang") || "en";
+    // UI theme — same kind of app preference as lang; it lives in state (not
+    // just main.js) because the canvas re-renders its board tint on change.
+    this.theme = localStorage.getItem("anicur-theme") || "teal";
     // Undo/redo: stacks of "before" snapshots. One drag stroke = one snapshot
     // (panels call checkpoint() at stroke start); one-shot ops like add/dup/
     // delete frame, import and New checkpoint inside their own methods.
@@ -207,6 +210,12 @@ class AppState extends EventTarget {
     this.lang = lang;
     localStorage.setItem("anicur-lang", lang);
     this.#emit("lang");
+  }
+
+  setTheme(theme) {
+    this.theme = theme;
+    localStorage.setItem("anicur-theme", theme);
+    this.#emit("theme");
   }
 
   setMsPerFrame(ms) {

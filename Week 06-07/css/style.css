@@ -24,6 +24,10 @@ body {
   --btn-text: #dff5ec;
   --btn-border: #3f7d74;
   --input-bg: #0a2230;
+  /* board = the transparency checkerboard behind Canvas/Preview/Sequence
+     artwork: pale, low-saturation theme tint (display only, never exported) */
+  --board-a: #cfe0da;
+  --board-b: #eef7f3;
 }
 /* Amber Dusk (orange sunset city — brown silhouettes, warm glow) */
 body[data-theme="amber"] {
@@ -43,6 +47,8 @@ body[data-theme="amber"] {
   --btn-text: #ffe3bd;
   --btn-border: #b76628;
   --input-bg: #200805;
+  --board-a: #e6d7c4;
+  --board-b: #f8efe2;
 }
 /* Pink Twilight ("After Dark" poster — pink/lavender sky, near-black blocks) */
 body[data-theme="pink"] {
@@ -62,6 +68,8 @@ body[data-theme="pink"] {
   --btn-text: #f2e7ee;
   --btn-border: #9e9ab3;
   --input-bg: #1d2026;
+  --board-a: #e3d5e0;
+  --board-b: #f7eef4;
 }
 
 /* ---- base ------------------------------------------------------------ */
@@ -103,6 +111,8 @@ input, select {
   color: var(--text);
   border: 2px solid var(--btn-border);
 }
+/* default placeholder gray is too dim on dark inputs */
+::placeholder { color: var(--text-muted); opacity: 1; }
 
 #panels {
   display: flex;
@@ -256,8 +266,8 @@ button:disabled { opacity: 0.4; cursor: default; }
 #panel-preview #preview {
   image-rendering: pixelated;
   border: 2px solid var(--btn-border);
-  /* checkerboard shows transparency — theme-independent preview content */
-  background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
+  /* checkerboard shows transparency — pale theme tint, same pair as the canvas */
+  background: repeating-conic-gradient(var(--board-a) 0% 25%, var(--board-b) 0% 50%) 0 0 / 16px 16px;
   display: block;
   margin-bottom: 8px;
 }
@@ -276,7 +286,7 @@ button.seq-tile {
   width: 68px; height: 68px;
   position: relative;
   /* same checkerboard as the preview, so transparency reads the same way */
-  background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
+  background: repeating-conic-gradient(var(--board-a) 0% 25%, var(--board-b) 0% 50%) 0 0 / 12px 12px;
 }
 .seq-tile canvas { width: 64px; height: 64px; image-rendering: pixelated; display: block; }
 .seq-tile.active { border-color: var(--accent); outline: 2px solid var(--accent); }

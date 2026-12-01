@@ -18,9 +18,14 @@ function paintLayer(p, alpha) {
 
 function render() {
   // Layer order (bottom → top): checkerboard → next-frame onion skin → current frame → grid → hotspot cross
+  // Board tint follows the theme (display only — exports read state.frames,
+  // never these canvas pixels, so transparency is untouched).
+  const bodyStyle = getComputedStyle(document.body);
+  const boardA = bodyStyle.getPropertyValue("--board-a").trim() || "#cccccc";
+  const boardB = bodyStyle.getPropertyValue("--board-b").trim() || "#ffffff";
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
-      ctx.fillStyle = (x + y) % 2 ? "#ffffff" : "#cccccc";
+      ctx.fillStyle = (x + y) % 2 ? boardB : boardA;
       ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
     }
   }
@@ -247,6 +252,7 @@ export function initCanvasPanel() {
   state.addEventListener("pixels", render);
   state.addEventListener("frames", render);
   state.addEventListener("hotspot", render);
+  state.addEventListener("theme", render); // board tint follows the theme
   state.addEventListener("tool", syncButtons);
   render();
   syncButtons();
