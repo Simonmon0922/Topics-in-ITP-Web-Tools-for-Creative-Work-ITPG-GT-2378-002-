@@ -1,44 +1,131 @@
-/* AniCur — layout clarity first, polish later */
+/* MOuse7 (AniCur) — pixel-styled UI, three switchable themes (v0.10).
+   All colors live in CSS variables; body[data-theme] picks the set.
+   Canvas and Preview CONTENT are deliberately untouched by themes —
+   only their panel chrome changes. Colors are sampled from the owner's
+   three reference images, not invented. */
 * { box-sizing: border-box; }
+
+/* ---- themes ---------------------------------------------------------- */
+/* default: Teal Night (pixel night city — dark teal sky, green glow) */
+body {
+  --bg-gradient: linear-gradient(180deg,
+    #0f2e3d 0%, #0f2e3d 15%, #163e4e 15%, #163e4e 32%,
+    #285768 32%, #285768 50%, #367880 50%, #367880 68%,
+    #458a85 68%, #458a85 84%, #6aae8b 84%, #6aae8b 100%);
+  --panel-bg: #0c2836;
+  --panel-border: #6fd3ab;
+  --panel-shadow: rgba(3, 14, 20, 0.55);
+  --text: #dff5ec;
+  --text-muted: #8fb8ab;
+  --accent: #59d6b4;
+  --accent-text: #06231c;
+  --topbar-bg: #071d28;
+  --btn-bg: #11394c;
+  --btn-text: #dff5ec;
+  --btn-border: #3f7d74;
+  --input-bg: #0a2230;
+}
+/* Amber Dusk (orange sunset city — brown silhouettes, warm glow) */
+body[data-theme="amber"] {
+  --bg-gradient: linear-gradient(180deg,
+    #5d2211 0%, #5d2211 15%, #89381b 15%, #89381b 32%,
+    #95411d 32%, #95411d 50%, #a55122 50%, #a55122 68%,
+    #b66428 68%, #b66428 84%, #dd9237 84%, #dd9237 100%);
+  --panel-bg: #33100a;
+  --panel-border: #e8a04a;
+  --panel-shadow: rgba(20, 5, 2, 0.5);
+  --text: #ffe3bd;
+  --text-muted: #d9a06a;
+  --accent: #f5b445;
+  --accent-text: #33100a;
+  --topbar-bg: #290807;
+  --btn-bg: #5d2211;
+  --btn-text: #ffe3bd;
+  --btn-border: #b76628;
+  --input-bg: #200805;
+}
+/* Pink Twilight ("After Dark" poster — pink/lavender sky, near-black blocks) */
+body[data-theme="pink"] {
+  --bg-gradient: linear-gradient(180deg,
+    #f0cfe0 0%, #f0cfe0 15%, #e9c3d6 15%, #e9c3d6 32%,
+    #dbc3d6 32%, #dbc3d6 50%, #d4b3c9 50%, #d4b3c9 68%,
+    #b4a7b9 68%, #b4a7b9 84%, #9a91a5 84%, #9a91a5 100%);
+  --panel-bg: #15171c;
+  --panel-border: #e9c3d6;
+  --panel-shadow: rgba(20, 15, 25, 0.35);
+  --text: #f2e7ee;
+  --text-muted: #b9aebf;
+  --accent: #e9c3d6;
+  --accent-text: #15171c;
+  --topbar-bg: #0d0f11;
+  --btn-bg: #2a2e38;
+  --btn-text: #f2e7ee;
+  --btn-border: #9e9ab3;
+  --input-bg: #1d2026;
+}
+
+/* ---- base ------------------------------------------------------------ */
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: system-ui, "Segoe UI", sans-serif;
-  background: #e8e8e8;
+  background: var(--bg-gradient) fixed;
 }
+/* pixel icons: aliased edges instead of antialiasing */
+svg { shape-rendering: crispEdges; }
 
 #topbar {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: #fff;
-  border-bottom: 2px solid #000;
+  background: var(--topbar-bg);
+  color: var(--text);
+  border-bottom: 3px solid var(--accent);
 }
-#topbar .logo { font-weight: 800; font-size: 20px; }
+/* blocky retro type for the logo and panel titles; Chinese glyphs fall back
+   to the system font and stay readable (deliberate — no CJK pixel font) */
+#topbar .logo, .panel h2, #cheatsheet-box h2 {
+  font-family: Consolas, "Courier New", monospace;
+  letter-spacing: 1px;
+}
+#topbar .logo {
+  font-weight: 800;
+  font-size: 20px;
+  text-shadow: 2px 2px 0 var(--accent);
+  padding-right: 4px;
+}
 #project-name { flex: 1; max-width: 420px; padding: 4px 8px; }
-#btn-lang { margin-left: auto; } /* pin the language toggle to the top-right corner */
+#theme-wrap { margin-left: auto; } /* pin Style + language to the top-right corner */
+
+input, select {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 2px solid var(--btn-border);
+}
 
 #panels {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
+  gap: 14px;
+  padding: 14px;
   flex-wrap: wrap;
 }
 .panel {
-  background: #fff;
-  border: 2px solid #000;
-  border-radius: 6px;
+  background: var(--panel-bg);
+  color: var(--text);
+  border: 3px solid var(--panel-border);
+  box-shadow: 4px 4px 0 var(--panel-shadow); /* hard offset = pixel drop shadow */
   padding: 8px 12px 12px;
 }
 .panel h2 { margin: 0 0 8px; font-size: 15px; }
 .panel h2.drag-handle { cursor: grab; user-select: none; touch-action: none; }
-.panel.dragging { opacity: 0.6; outline: 2px dashed #000; }
+.panel.dragging { opacity: 0.6; outline: 2px dashed var(--panel-border); }
 .panel.dragging h2.drag-handle { cursor: grabbing; }
 
 #panel-guide { width: 240px; font-size: 13px; }
 .guide-basics-title { font-weight: 700; margin: 0 0 4px; }
-.guide-basics { margin-bottom: 8px; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+.guide-basics { margin-bottom: 8px; border-bottom: 1px solid var(--btn-border); padding-bottom: 6px; }
 /* collapsed-by-default guide entries: <details> provides the toggle arrow */
 .guide-item { margin-bottom: 4px; }
 .guide-item summary { cursor: pointer; font-weight: 600; }
@@ -48,54 +135,65 @@ body {
 .guide-sub { margin: 4px 0 6px 16px; }
 .guide-lead { margin: 0 0 6px; } /* one-line summary above the stop-motion entries */
 
-/* topbar dropdown menus (File now, Tools later) */
+/* topbar dropdown menus (File / Tools / Style) */
 .menu-wrap { position: relative; }
 .menu-list {
   position: absolute; top: calc(100% + 4px); left: 0; z-index: 30;
   min-width: 150px;
-  background: #fff; border: 2px solid #000; border-radius: 6px; padding: 4px;
+  background: var(--panel-bg); color: var(--text);
+  border: 3px solid var(--panel-border); padding: 4px;
+  box-shadow: 4px 4px 0 var(--panel-shadow);
   display: flex; flex-direction: column; gap: 4px;
 }
 .menu-list[hidden] { display: none; } /* display:flex would beat the hidden attr */
 .menu-list > button, .menu-list > span > button { width: 100%; text-align: left; }
-/* Tools-menu toggles: the ✓ keeps its slot when hidden so labels stay aligned */
+/* menu ✓ marks (Tools toggles, Style pick): keep the slot when hidden so labels align */
 .mi-check { visibility: hidden; }
-.panel-toggle.on .mi-check { visibility: visible; }
+button.on .mi-check { visibility: visible; }
+
+/* Style menu opens under a right-pinned button: align to the right edge */
+#theme-menu { left: auto; right: 0; }
 
 /* saved-projects list: flies out to the right of its File-menu row */
 #projects-wrap { position: relative; display: block; }
 #projects-list {
   position: absolute; top: 0; left: calc(100% + 6px); z-index: 20;
   min-width: 220px; max-height: 300px; overflow-y: auto;
-  background: #fff; border: 2px solid #000; border-radius: 6px; padding: 4px;
+  background: var(--panel-bg); color: var(--text);
+  border: 3px solid var(--panel-border); padding: 4px;
+  box-shadow: 4px 4px 0 var(--panel-shadow);
 }
 .projects-row { display: flex; gap: 4px; margin-bottom: 4px; }
 .projects-load { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.projects-empty { font-size: 12px; padding: 6px; color: #555; }
+.projects-empty { font-size: 12px; padding: 6px; color: var(--text-muted); }
 
 /* shortcut cheat sheet overlay */
 #cheatsheet {
   position: fixed; inset: 0; z-index: 50;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0,0,0,0.45);
   display: flex; align-items: center; justify-content: center;
 }
 #cheatsheet[hidden] { display: none; }
 #cheatsheet-box {
-  background: #fff; border: 2px solid #000; border-radius: 6px;
+  background: var(--panel-bg); color: var(--text);
+  border: 3px solid var(--panel-border);
+  box-shadow: 6px 6px 0 var(--panel-shadow);
   padding: 12px 18px; max-width: 420px;
 }
 #cheatsheet-box h2 { margin: 0 0 8px; font-size: 16px; }
 #cheatsheet-box table { font-size: 13px; border-collapse: collapse; }
 #cheatsheet-box td { padding: 3px 10px 3px 0; vertical-align: top; }
 #cheatsheet-box td:first-child { font-family: Consolas, monospace; white-space: nowrap; }
-#cheatsheet-box p { font-size: 12px; color: #555; margin: 8px 0 0; }
+#cheatsheet-box p { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; }
 
 .canvas-toolbar { display: flex; gap: 4px; align-items: center; margin-bottom: 6px; }
 #frame-label { font-size: 13px; margin-right: 6px; min-width: 80px; }
 #editor {
-  /* 32×32 logical pixels × 12 = 384; image-rendering keeps hard edges */
+  /* 32×32 logical pixels × 12 = 384; image-rendering keeps hard edges.
+     Canvas CONTENT is theme-independent (white board + artwork). */
   image-rendering: pixelated;
-  border: 1px solid #888;
+  border: 2px solid var(--btn-border);
+  background: #fff;
   cursor: crosshair;
   touch-action: none; /* required for Pointer Events: blocks scroll gestures on the canvas */
 }
@@ -106,13 +204,20 @@ body {
 .brush-label { font-size: 12px; }
 .brush-btn { padding: 4px 8px; min-width: 26px; }
 
-button { padding: 4px 10px; cursor: pointer; }
-button.active { background: #000; color: #fff; }
+button {
+  padding: 4px 10px;
+  cursor: pointer;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 2px solid var(--btn-border);
+  box-shadow: 2px 2px 0 var(--panel-shadow);
+}
+button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 button:disabled { opacity: 0.4; cursor: default; }
 
 #wheel { display: block; margin: 0 auto 6px; cursor: crosshair; touch-action: none; }
 #lightness-row { font-size: 13px; display: block; margin-bottom: 8px; }
-#lightness { vertical-align: middle; width: 100px; }
+#lightness { vertical-align: middle; width: 100px; border: none; background: transparent; }
 #palette {
   display: grid;
   grid-template-columns: repeat(8, 22px);
@@ -121,7 +226,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 }
 #palette .swatch {
   width: 22px; height: 22px;
-  border: 1px solid #666;
+  border: 1px solid var(--btn-border);
   cursor: pointer;
 }
 .section-label { font-size: 12px; display: block; margin-bottom: 4px; }
@@ -133,25 +238,25 @@ button:disabled { opacity: 0.4; cursor: default; }
 }
 #temp-palette .swatch {
   width: 22px; height: 22px;
-  border: 1px solid #666;
+  border: 1px solid var(--btn-border);
   cursor: pointer;
 }
 #temp-palette .swatch.empty {
-  border: 1px solid #000; /* empty slot = black-bordered blank box */
-  background: #fff;
+  border: 1px solid var(--btn-border); /* empty slot = blank themed box */
+  background: var(--input-bg);
   cursor: default;
 }
 #current-color {
   width: 100%; height: 24px;
-  border: 1px solid #000;
+  border: 2px solid var(--btn-border);
   margin-top: 8px;
   background: #000;
 }
 
 #panel-preview #preview {
   image-rendering: pixelated;
-  border: 1px solid #888;
-  /* checkerboard shows transparency */
+  border: 2px solid var(--btn-border);
+  /* checkerboard shows transparency — theme-independent preview content */
   background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
   display: block;
   margin-bottom: 8px;
@@ -163,24 +268,24 @@ button:disabled { opacity: 0.4; cursor: default; }
 /* Sequence bar: a full-width strip of frame thumbnails */
 #panel-sequence { flex-basis: 100%; }
 #seq-strip { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-/* button.seq-tile outweighs the global button.active (black) background,
+/* button.seq-tile outweighs the global button.active (accent) background,
    so the checkerboard stays visible behind the active frame's thumbnail */
 button.seq-tile {
   padding: 0;
-  border: 2px solid #888;
+  border: 2px solid var(--btn-border);
   width: 68px; height: 68px;
   position: relative;
   /* same checkerboard as the preview, so transparency reads the same way */
   background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
 }
 .seq-tile canvas { width: 64px; height: 64px; image-rendering: pixelated; display: block; }
-.seq-tile.active { border-color: #0066ff; outline: 2px solid #0066ff; }
+.seq-tile.active { border-color: var(--accent); outline: 2px solid var(--accent); }
 .seq-tile span {
   position: absolute; right: 1px; bottom: 1px;
   font-size: 11px; line-height: 1;
-  color: #000; /* button.active would turn inherited text white-on-white */
+  color: #000; /* badge sits on the light thumbnail, keep it black-on-white */
   background: rgba(255,255,255,0.85);
   padding: 1px 3px;
   pointer-events: none;
 }
-button.seq-add { display: flex; align-items: center; justify-content: center; font-size: 20px; background: #fff; }
+button.seq-add { display: flex; align-items: center; justify-content: center; font-size: 20px; }

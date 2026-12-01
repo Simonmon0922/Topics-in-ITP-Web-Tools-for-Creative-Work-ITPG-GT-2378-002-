@@ -1,4 +1,6 @@
-# AniCur — DIY Animated Cursor Editor (v0.9)
+# AniCur — DIY Animated Cursor Editor (v0.10)
+
+(Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
 Draw pixel cursors and multi-frame animations in the browser, export real
 Windows `.cur` / `.ani` files. Pure static page: no framework, no build step —
@@ -29,7 +31,7 @@ Note you can't just double-click index.html — browsers block ES modules on `fi
 | `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
 | `js/panel-drag.js` | Panel drag reordering (hold a title to drag; order kept in localStorage; pure layout, never touches state) |
 | `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
-| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts; undo-redo); keyboard shortcuts + cheat sheet |
+| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts; Style menu: 3 pixel themes; undo-redo); keyboard shortcuts + cheat sheet |
 
 **Iron rule: panel modules never import each other.** To communicate, write to
 state and listen for its events.
@@ -100,9 +102,17 @@ state and listen for its events.
       still frames + playback speed) + collapsible sub-entries on still
       frames, frame rate, persistence of vision, onion skin, and how each
       concept maps onto the Canvas / Sequence / Preview / .ani export modules
+- [x] Whole-page pixel styling (v0.10): all UI colors moved to CSS variables;
+      three switchable themes sampled from the owner's reference images —
+      Teal Night (default) / Amber Dusk / Pink Twilight — picked from the
+      top-right Style ▾ menu (saved as an app preference); banded-gradient
+      page background, square 3px borders + hard-offset shadows, aliased
+      (crispEdges) icons, themed topbar/panels distinct from the backdrop.
+      Canvas and Preview CONTENT stay theme-independent by design. Logo
+      renamed to MOuse7. No CJK pixel font on purpose: headings use a
+      monospace stack for the retro look, Chinese falls back to the system
+      font and stays readable
 - [ ] Onion-skin previous-frame option / toggle
-- [ ] Whole-page styling pass (pixel-art theme) comes last, once the owner
-      picks a direction
 
 ## Installing a .cur / .ani to verify
 

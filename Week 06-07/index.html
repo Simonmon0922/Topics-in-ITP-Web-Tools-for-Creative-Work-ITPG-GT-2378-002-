@@ -10,7 +10,7 @@
 <body>
   <!-- Top bar: matches the sketch's File Name / Save / New File / Tools -->
   <header id="topbar">
-    <span class="logo">AniCur</span>
+    <span class="logo">MOuse7</span>
     <input id="project-name" type="text" placeholder="File Name" data-i18n-placeholder="fileName" />
     <!-- File menu (owner's request): the file-level actions collapse into one
          dropdown; the buttons keep their ids, so all existing wiring in main.js
@@ -41,6 +41,16 @@
         <button class="panel-toggle" data-panel="panel-guide"><span class="mi-check">✓</span> <span data-i18n="guideTitle">Guide</span></button>
         <button class="panel-toggle" data-panel="panel-sequence"><span class="mi-check">✓</span> <span data-i18n="sequenceTitle">Sequence</span></button>
         <button id="btn-keys" title="Keyboard shortcuts (?)" data-i18n-title="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
+      </div>
+    </span>
+    <!-- Style menu (v0.10): three pixel themes sampled from the owner's
+         reference images; radio pick, saved as an app preference. -->
+    <span id="theme-wrap" class="menu-wrap">
+      <button id="btn-theme" data-i18n="themeBtn" data-i18n-title="themeTitle">Style ▾</button>
+      <div id="theme-menu" class="menu-list" hidden>
+        <button class="theme-pick" data-theme="teal"><span class="mi-check">✓</span> <span data-i18n="themeTeal">Teal Night</span></button>
+        <button class="theme-pick" data-theme="amber"><span class="mi-check">✓</span> <span data-i18n="themeAmber">Amber Dusk</span></button>
+        <button class="theme-pick" data-theme="pink"><span class="mi-check">✓</span> <span data-i18n="themePink">Pink Twilight</span></button>
       </div>
     </span>
     <button id="btn-lang" title="中文 / English">中文</button>

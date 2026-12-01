@@ -29,6 +29,11 @@ export const STRINGS = {
     tools: "Tools ▾",
     toolsTitle: "Show or hide panels; keyboard shortcuts",
     keysLabel: "⌨ Shortcuts",
+    themeBtn: "Style ▾",
+    themeTitle: "Switch the color style (pixel themes)",
+    themeTeal: "Teal Night",
+    themeAmber: "Amber Dusk",
+    themePink: "Pink Twilight",
     langBtn: "中文", // shows the language the button switches TO
 
     keysTitle: "Keyboard shortcuts",
@@ -158,6 +163,11 @@ export const STRINGS = {
     tools: "工具 ▾",
     toolsTitle: "显示/隐藏面板；键盘快捷键",
     keysLabel: "⌨ 快捷键",
+    themeBtn: "风格 ▾",
+    themeTitle: "切换配色风格（像素主题）",
+    themeTeal: "青绿夜景",
+    themeAmber: "琥珀黄昏",
+    themePink: "粉蓝暮色",
     langBtn: "EN",
 
     keysTitle: "键盘快捷键",

@@ -156,6 +156,34 @@ window.addEventListener("pointerdown", (e) => {
 });
 applyPanelVisibility(loadHiddenPanels());
 
+// ---- Style menu: three pixel themes (v0.10) ----
+// Pure presentation: CSS variables keyed off body[data-theme]; nothing in
+// state reacts to it, so it's an app preference like language and hidden panels.
+const themeMenu = document.getElementById("theme-menu");
+const THEME_KEY = "anicur-theme";
+const THEMES = ["teal", "amber", "pink"];
+function applyTheme(name) {
+  document.body.dataset.theme = name;
+  for (const b of themeMenu.querySelectorAll(".theme-pick"))
+    b.classList.toggle("on", b.dataset.theme === name);
+}
+document.getElementById("btn-theme").addEventListener("click", () => {
+  themeMenu.hidden = !themeMenu.hidden;
+});
+themeMenu.addEventListener("click", (e) => {
+  const b = e.target.closest("button.theme-pick");
+  if (!b) return;
+  localStorage.setItem(THEME_KEY, b.dataset.theme);
+  applyTheme(b.dataset.theme);
+  themeMenu.hidden = true; // a radio pick: choosing closes the menu
+});
+window.addEventListener("pointerdown", (e) => {
+  if (!themeMenu.hidden && !document.getElementById("theme-wrap").contains(e.target))
+    themeMenu.hidden = true;
+});
+const savedTheme = localStorage.getItem(THEME_KEY);
+applyTheme(THEMES.includes(savedTheme) ? savedTheme : "teal");
+
 // ---- shortcut keys + cheat sheet ----
 const cheatsheet = document.getElementById("cheatsheet");
 const toggleCheatsheet = () => { cheatsheet.hidden = !cheatsheet.hidden; };
@@ -174,6 +202,7 @@ window.addEventListener("keydown", (e) => {
       fileMenu.hidden = true;
       projectsList.hidden = true;
       toolsMenu.hidden = true;
+      themeMenu.hidden = true;
       return;
     case "b": case "B": state.setTool("paint"); return;
     case "e": case "E": state.setTool("eraser"); return;
