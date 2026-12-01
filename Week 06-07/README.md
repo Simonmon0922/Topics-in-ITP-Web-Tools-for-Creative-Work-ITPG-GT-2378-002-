@@ -29,7 +29,7 @@ Note you can't just double-click index.html — browsers block ES modules on `fi
 | `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
 | `js/panel-drag.js` | Panel drag reordering (hold a title to drag; order kept in localStorage; pure layout, never touches state) |
 | `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
-| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; undo-redo); keyboard shortcuts + cheat sheet |
+| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts; undo-redo); keyboard shortcuts + cheat sheet |
 
 **Iron rule: panel modules never import each other.** To communicate, write to
 state and listen for its events.
@@ -92,8 +92,9 @@ state and listen for its events.
 - [x] Topbar File menu: Save, Projects (fly-out submenu), Import, Export .cur,
       Export .ani and New File collapsed into one dropdown; button ids are
       unchanged so panel wiring stayed untouched; Esc / outside click closes
-- [ ] Topbar Tools menu — contents awaiting the owner's A/B answer
-      (panel show-hide toggles vs. just entry points like the cheat sheet)
+- [x] Topbar Tools menu (owner's pick, option A): show/hide toggles for the
+      Guide, Sequence and Stop Motion panels (✓ marks visible; choice saved as
+      an app preference) + the ⌨ shortcuts entry moved in from the top bar
 - [ ] Onion-skin previous-frame option / toggle
 - [ ] Whole-page styling pass (pixel-art theme) comes last, once the owner
       picks a direction

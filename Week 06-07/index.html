@@ -32,8 +32,18 @@
     <input id="import-file" type="file" accept=".cur,.ani" hidden />
     <button id="btn-undo" title="Undo (Ctrl+Z)" data-i18n-title="undoTitle" disabled>↶</button>
     <button id="btn-redo" title="Redo (Ctrl+Y)" data-i18n-title="redoTitle" disabled>↷</button>
-    <button id="btn-tools" disabled title="Coming later" data-i18n="tools" data-i18n-title="toolsTitle">Tools</button>
-    <button id="btn-keys" title="Keyboard shortcuts (?)" data-i18n-title="keysTitle">⌨</button>
+    <!-- Tools menu (owner's pick, option A): show/hide toggles for the
+         non-core panels + the ⌨ cheat-sheet entry moved in from the top bar.
+         The ✓ sits in its own span because data-i18n wipes a label's children. -->
+    <span id="tools-wrap" class="menu-wrap">
+      <button id="btn-tools" data-i18n="tools" data-i18n-title="toolsTitle">Tools ▾</button>
+      <div id="tools-menu" class="menu-list" hidden>
+        <button class="panel-toggle" data-panel="panel-guide"><span class="mi-check">✓</span> <span data-i18n="guideTitle">Guide</span></button>
+        <button class="panel-toggle" data-panel="panel-sequence"><span class="mi-check">✓</span> <span data-i18n="sequenceTitle">Sequence</span></button>
+        <button class="panel-toggle" data-panel="panel-stopmotion"><span class="mi-check">✓</span> <span data-i18n="toolsStopmo">Stop Motion</span></button>
+        <button id="btn-keys" title="Keyboard shortcuts (?)" data-i18n-title="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
+      </div>
+    </span>
     <button id="btn-lang" title="中文 / English">中文</button>
   </header>
 

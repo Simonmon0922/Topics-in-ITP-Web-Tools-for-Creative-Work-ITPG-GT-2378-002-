@@ -55,6 +55,9 @@ body {
 }
 .menu-list[hidden] { display: none; } /* display:flex would beat the hidden attr */
 .menu-list > button, .menu-list > span > button { width: 100%; text-align: left; }
+/* Tools-menu toggles: the ✓ keeps its slot when hidden so labels stay aligned */
+.mi-check { visibility: hidden; }
+.panel-toggle.on .mi-check { visibility: visible; }
 
 /* saved-projects list: flies out to the right of its File-menu row */
 #projects-wrap { position: relative; display: block; }

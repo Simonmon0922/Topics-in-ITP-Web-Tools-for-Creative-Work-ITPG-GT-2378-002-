@@ -26,8 +26,10 @@ export const STRINGS = {
     exportAniTitle: "Export all frames as a .ani animated cursor",
     newFile: "New File",
     newTitle: "Clear everything and start a new project",
-    tools: "Tools",
-    toolsTitle: "Coming later",
+    tools: "Tools ▾",
+    toolsTitle: "Show or hide panels; keyboard shortcuts",
+    toolsStopmo: "Stop Motion",
+    keysLabel: "⌨ Shortcuts",
     langBtn: "中文", // shows the language the button switches TO
 
     keysTitle: "Keyboard shortcuts",
@@ -142,8 +144,10 @@ export const STRINGS = {
     exportAniTitle: "把所有帧导出为 .ani 动画光标",
     newFile: "新建",
     newTitle: "清空全部内容并新建项目",
-    tools: "工具",
-    toolsTitle: "以后再做",
+    tools: "工具 ▾",
+    toolsTitle: "显示/隐藏面板；键盘快捷键",
+    toolsStopmo: "定格动画",
+    keysLabel: "⌨ 快捷键",
     langBtn: "EN",
 
     keysTitle: "键盘快捷键",

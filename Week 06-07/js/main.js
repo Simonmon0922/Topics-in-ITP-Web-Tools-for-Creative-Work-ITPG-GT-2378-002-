@@ -117,6 +117,45 @@ window.addEventListener("pointerdown", (e) => {
     fileMenu.hidden = true;
 });
 
+// ---- Tools menu: panel show/hide toggles (owner's pick, option A) ----
+// Pure layout, like panel-drag: no other panel reacts to visibility, so this
+// stays out of state. Stored as an app preference in its own localStorage key.
+const toolsMenu = document.getElementById("tools-menu");
+const HIDDEN_PANELS_KEY = "anicur-hidden-panels";
+function loadHiddenPanels() {
+  try { return JSON.parse(localStorage.getItem(HIDDEN_PANELS_KEY)) || []; }
+  catch { return []; }
+}
+function applyPanelVisibility(hiddenIds) {
+  for (const b of toolsMenu.querySelectorAll(".panel-toggle")) {
+    const hidden = hiddenIds.includes(b.dataset.panel);
+    document.getElementById(b.dataset.panel).hidden = hidden;
+    b.classList.toggle("on", !hidden);
+  }
+}
+document.getElementById("btn-tools").addEventListener("click", () => {
+  toolsMenu.hidden = !toolsMenu.hidden;
+});
+toolsMenu.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.classList.contains("panel-toggle")) {
+    // toggles keep the menu open: flipping several panels in a row is the common case
+    const hiddenIds = loadHiddenPanels();
+    const i = hiddenIds.indexOf(b.dataset.panel);
+    if (i >= 0) hiddenIds.splice(i, 1); else hiddenIds.push(b.dataset.panel);
+    localStorage.setItem(HIDDEN_PANELS_KEY, JSON.stringify(hiddenIds));
+    applyPanelVisibility(hiddenIds);
+  } else {
+    toolsMenu.hidden = true; // ⌨ opens the cheat-sheet overlay
+  }
+});
+window.addEventListener("pointerdown", (e) => {
+  if (!toolsMenu.hidden && !document.getElementById("tools-wrap").contains(e.target))
+    toolsMenu.hidden = true;
+});
+applyPanelVisibility(loadHiddenPanels());
+
 // ---- shortcut keys + cheat sheet ----
 const cheatsheet = document.getElementById("cheatsheet");
 const toggleCheatsheet = () => { cheatsheet.hidden = !cheatsheet.hidden; };
@@ -134,6 +173,7 @@ window.addEventListener("keydown", (e) => {
       if (!cheatsheet.hidden) toggleCheatsheet();
       fileMenu.hidden = true;
       projectsList.hidden = true;
+      toolsMenu.hidden = true;
       return;
     case "b": case "B": state.setTool("paint"); return;
     case "e": case "E": state.setTool("eraser"); return;
