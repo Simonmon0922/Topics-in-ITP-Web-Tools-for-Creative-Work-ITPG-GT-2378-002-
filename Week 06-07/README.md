@@ -123,12 +123,17 @@ state and listen for its events.
       so the shadow follows the steps). Dropdown menus deliberately keep
       square corners — the Projects fly-out pokes outside its parent menu and
       a clip-path would cut it off; sequence thumbnails opt out too. The page
-      background gains two original pixel-art SVG layers over the banded
-      gradient: a dark city skyline with lit windows and roof beacons
-      (repeat-x along the bottom) and faint stepped smoke clouds (repeat-x
-      near the top), colored per theme and generated as data URIs — original
-      rect-grid art, not copies of the owner's reference images, which only
-      informed the palette and the idea. Static by design (no animation)
+      background gains two original pixel-art SVG layers over the gradient:
+      a full-height irregular city SILHOUETTE (two depth rows via
+      fill-opacity, a merged dark base mass, only a few dim windows — per
+      the owner's correction it reads as backdrop, tall enough to be covered
+      by the panels and show through the gaps) and faint stepped smoke
+      clouds near the top; colored per theme, generated as data URIs —
+      original rect-grid art, not copies of the owner's reference images,
+      which only informed the palette and the idea. The gradient itself got
+      much richer: 12 hue-shifting hard-stop bands per theme, brightness
+      peaking at the tower-tops zone and darkening again through the city
+      mass so silhouettes stay subtle. Static by design (no animation)
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify
