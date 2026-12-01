@@ -34,6 +34,8 @@ export const STRINGS = {
     themeTeal: "Teal Night",
     themeAmber: "Amber Dusk",
     themePink: "Pink Twilight",
+    tryCursor: "Try cursor",
+    tryCursorTitle: "Use your artwork as the cursor on this page (click again to stop; animations loop at ms/frame)",
     langBtn: "中文", // shows the language the button switches TO
 
     keysTitle: "Keyboard shortcuts",
@@ -77,6 +79,8 @@ export const STRINGS = {
     guide10: "Export .cur saves the current frame; Export .ani saves all frames as an animation at the Preview panel's ms/frame rate (both include the hotspot). Both live in the File menu",
     guideS11: "Reorder panels",
     guide11: "Hold a panel's title to drag it left/right and reorder the panels",
+    guideS12: "Try cursor (live preview)",
+    guide12: "\"Try cursor\" in the top bar turns your artwork into the real cursor — inside this page only: leave the window or switch apps and your system cursor is back (no install, works on Mac too). Animations play by swapping the image at the Preview panel's ms/frame. Engine support: works in Chrome and Safari; on Safari the swap cadence of the animation can depend on mouse movement (the cursor may hold its current frame while the mouse is still)",
 
     stopmoGuideTitle: "Stop motion & animated cursors",
     stopmoLead: "An animated cursor = a set of still frames + a playback speed, looping in order.",
@@ -168,6 +172,8 @@ export const STRINGS = {
     themeTeal: "青绿夜景",
     themeAmber: "琥珀黄昏",
     themePink: "粉蓝暮色",
+    tryCursor: "试用光标",
+    tryCursorTitle: "把你的作品变成本页的真实光标（再点一下恢复；动画按「毫秒/帧」循环）",
     langBtn: "EN",
 
     keysTitle: "键盘快捷键",
@@ -211,6 +217,8 @@ export const STRINGS = {
     guide10: "导出 .cur 保存当前帧；导出 .ani 按预览面板的「毫秒/帧」把所有帧存成动画（两者都带热点）。两个导出都在「文件」菜单里",
     guideS11: "面板排序",
     guide11: "按住面板标题左右拖动，可以调整面板顺序",
+    guideS12: "试用光标（真实预览）",
+    guide12: "顶栏的「试用光标」会把你的作品变成真正的光标——只在本页面内生效：鼠标移出窗口或切到别的应用，立刻恢复系统光标（无需安装，Mac 上也能用）。动画按预览面板的「毫秒/帧」逐帧切换图片来播放。引擎支持：Chrome 和 Safari 都可用；Safari 上动画的切帧节奏可能依赖鼠标移动（鼠标静止时光标可能停在当前帧）",
 
     stopmoGuideTitle: "定格动画与动态鼠标",
     stopmoLead: "动态鼠标 = 一组定格帧 + 播放速度，按顺序循环播放。",

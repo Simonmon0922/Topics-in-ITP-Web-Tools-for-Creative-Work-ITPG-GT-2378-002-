@@ -7,6 +7,7 @@ import { initColorsPanel } from "./colors-panel.js";
 import { initPreviewPanel } from "./preview-panel.js";
 import { initSequencePanel } from "./sequence-panel.js";
 import { initPanelDrag } from "./panel-drag.js";
+import { initTryCursor } from "./try-cursor.js";
 import { encodeCur } from "./encoder/cur.js";
 import { encodeAni } from "./encoder/ani.js";
 import { decodeCur } from "./decoder/cur.js";
@@ -294,6 +295,7 @@ initColorsPanel();
 initPreviewPanel();
 initSequencePanel();
 initPanelDrag();
+initTryCursor();
 
 // try to restore the previous project on startup
 if (state.load()) {

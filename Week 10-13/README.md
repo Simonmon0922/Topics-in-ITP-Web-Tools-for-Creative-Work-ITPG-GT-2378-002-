@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.10.4)
+# AniCur — DIY Animated Cursor Editor (v0.11)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -155,6 +155,18 @@ state and listen for its events.
       coverage — no random segments — but slightly dimmed (86% of the
       accent toward the panel tone); panels add `backdrop-filter: blur(3px)`
       so the backdrop seen through the translucent fill is softly frosted
+- [x] Try cursor (v0.11): a top-bar toggle that applies the artwork as the
+      page's REAL cursor via `cursor: url(png) hx hy, auto` on every element —
+      this page's viewport only; leaving the window restores the OS cursor,
+      so it works on Mac without installing anything. Frames render to PNG
+      data URIs (`js/try-cursor.js` — `frameToPngUri`/`cursorRule` are pure
+      and standalone, ready for the planned "cursor code for your own site"
+      export). Multi-frame projects animate by rewriting one injected <style>
+      at ms/frame (CSS cursors don't play animated images). Live: edits,
+      frame ops, hotspot moves and speed changes update the cursor while
+      trying. Engine note (also in the Guide): Chrome and Safari both accept
+      the mechanism; on Safari the animation's visual swap cadence may depend
+      on mouse movement — to be confirmed on a real Mac
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify
