@@ -194,6 +194,12 @@ Remove / 还原:
   右键 uninstall.inf 选择"安装"即可移除方案和文件。如果指针还没变回去，
   再到"指针"对话框里选一次 Windows 默认方案并应用。
 
+  Note: removing resets the main (arrow) pointer to the Windows default.
+  If you were using a different custom scheme before, re-pick it in
+  Mouse settings -> Pointers afterwards.
+  注意：还原会把主指针（箭头）重置为 Windows 默认；如果你之前用的是
+  别的自定义方案，请在 鼠标设置→指针 里重新选回它。
+
 Made with AniCur (MOuse7).
 `;
 }
