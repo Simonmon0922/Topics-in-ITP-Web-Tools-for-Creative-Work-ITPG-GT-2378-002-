@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AniCur — DIY Animated Cursor Editor</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:," /><!-- no favicon yet; stops the console 404 -->
+</head>
+<body>
+  <!-- Top bar: matches the sketch's File Name / Save / New File / Tools -->
+  <header id="topbar">
+    <span class="logo">MOuse7</span>
+    <input id="project-name" type="text" placeholder="File Name" data-i18n-placeholder="fileName" />
+    <!-- File menu (owner's request): the file-level actions collapse into one
+         dropdown; the buttons keep their ids, so all existing wiring in main.js
+         is untouched. Projects opens as a fly-out submenu to the right. -->
+    <span id="file-wrap" class="menu-wrap">
+      <button id="btn-file" data-tip="File operations: save, projects, import, export, new" data-i18n="file" data-i18n-tip="fileTitle">File ▾</button>
+      <div id="file-menu" class="menu-list" hidden>
+        <button id="btn-save" data-tip="Save to browser localStorage" data-i18n="save" data-i18n-tip="saveTitle">Save</button>
+        <span id="projects-wrap">
+          <button id="btn-projects" data-tip="Saved projects (browser localStorage)" data-i18n="projects" data-i18n-tip="projectsTitle">Projects ▸</button>
+          <div id="projects-list" hidden></div>
+        </span>
+        <button id="btn-import" data-tip="Import a local .cur / .ani (replaces the current project)" data-i18n="import" data-i18n-tip="importTitle">Import</button>
+        <button id="btn-export" data-tip="Export the current frame as a .cur file" data-i18n="exportCur" data-i18n-tip="exportCurTitle">Export .cur</button>
+        <button id="btn-export-ani" data-tip="Export all frames as a .ani animated cursor" data-i18n="exportAni" data-i18n-tip="exportAniTitle">Export .ani</button>
+        <button id="btn-new" data-tip="Clear everything and start a new project" data-i18n="newFile" data-i18n-tip="newTitle">New File</button>
+      </div>
+    </span>
+    <input id="import-file" type="file" accept=".cur,.ani" hidden />
+    <button id="btn-undo" data-tip="Undo (Ctrl+Z)" data-i18n-tip="undoTitle" disabled>↶</button>
+    <button id="btn-redo" data-tip="Redo (Ctrl+Y)" data-i18n-tip="redoTitle" disabled>↷</button>
+    <!-- Tools menu (owner's pick, option A): show/hide toggles for the
+         non-core panels + the ⌨ cheat-sheet entry moved in from the top bar.
+         The ✓ sits in its own span because data-i18n wipes a label's children. -->
+    <span id="tools-wrap" class="menu-wrap">
+      <button id="btn-tools" data-i18n="tools" data-i18n-tip="toolsTitle">Tools ▾</button>
+      <div id="tools-menu" class="menu-list" hidden>
+        <button class="panel-toggle" data-panel="panel-guide"><span class="mi-check">✓</span> <span data-i18n="guideTitle">Guide</span></button>
+        <button class="panel-toggle" data-panel="panel-sequence"><span class="mi-check">✓</span> <span data-i18n="sequenceTitle">Sequence</span></button>
+        <button id="btn-keys" data-tip="Keyboard shortcuts (?)" data-i18n-tip="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
+      </div>
+    </span>
+    <!-- Style menu (v0.10): three pixel themes sampled from the owner's
+         reference images; radio pick, saved as an app preference. -->
+    <span id="theme-wrap" class="menu-wrap">
+      <button id="btn-theme" data-i18n="themeBtn" data-i18n-tip="themeTitle">Style ▾</button>
+      <div id="theme-menu" class="menu-list" hidden>
+        <button class="theme-pick" data-theme="teal"><span class="mi-check">✓</span> <span data-i18n="themeTeal">Teal Night</span></button>
+        <button class="theme-pick" data-theme="amber"><span class="mi-check">✓</span> <span data-i18n="themeAmber">Amber Dusk</span></button>
+        <button class="theme-pick" data-theme="pink"><span class="mi-check">✓</span> <span data-i18n="themePink">Pink Twilight</span></button>
+      </div>
+    </span>
+    <!-- Try cursor (v0.11): page-viewport-only live preview of the artwork as
+         the real cursor; animation simulated by frame swapping. -->
+    <button id="btn-try-cursor" data-i18n="tryCursor" data-i18n-tip="tryCursorTitle">Try cursor</button>
+    <button id="btn-lang" data-tip="中文 / English">中文</button>
+  </header>
+
+  <!-- Keyboard shortcut cheat sheet (toggled with ? or the ⌨ button) -->
+  <div id="cheatsheet" hidden>
+    <div id="cheatsheet-box">
+      <h2 data-i18n="keysTitle">Keyboard shortcuts</h2>
+      <table>
+        <tr><td>B / E / I / H / S</td><td data-i18n="keysTools">Tools: paint / eraser / pick / hotspot / select</td></tr>
+        <tr><td>1 / 2 / 3</td><td data-i18n="keysBrush">Brush size</td></tr>
+        <tr><td>← / →</td><td data-i18n="keysNav">Previous / next frame</td></tr>
+        <tr><td>N / D / Delete</td><td data-i18n="keysFrame">Add / duplicate / delete frame</td></tr>
+        <tr><td>Ctrl+Z / Ctrl+Y</td><td data-i18n="keysUndo">Undo / redo</td></tr>
+        <tr><td>Ctrl+C / Ctrl+V</td><td data-i18n="keysCopy">Copy / paste the selected region</td></tr>
+        <tr><td>Esc</td><td data-i18n="keysEsc">Cancel selection / paste, close this panel</td></tr>
+        <tr><td>?</td><td data-i18n="keysSheet">Show / hide this cheat sheet</td></tr>
+      </table>
+      <p data-i18n="keysNote">Shortcuts are ignored while typing in a text field.</p>
+    </div>
+  </div>
+
+  <main id="panels">
+    <!-- Guide panel -->
+    <section class="panel" id="panel-guide">
+      <h2 data-i18n="guideTitle">Guide</h2>
+      <!-- Collapsed-by-default guide (owner's request): native <details> gives the
+           interactive arrow for free; summaries hold a short phrase (+ the same
+           monochrome SVG icon as the Canvas toolbar where a tool is the topic).
+           data-i18n sets textContent, so translated text lives in a <span>
+           next to the icon, never on the <summary> itself. -->
+      <p class="guide-basics-title" data-i18n="basicsTitle">Cursor basics</p>
+      <div class="guide-basics">
+        <details class="guide-item"><summary><span data-i18n="basicsS1">What .cur / .ani are</span></summary><p data-i18n="basics1">A Windows cursor is a small image file: .cur is a single still image, .ani plays several frames in a loop — exactly the frames you draw here</p></details>
+        <!-- Stop-motion entry (owner's request, replaces the Stop Motion placeholder
+             panel; placement picked by the owner: the row right below "What
+             .cur/.ani are"). One row that expands into the lead line + six
+             collapsible sub-entries mapping stop motion onto this tool. -->
+        <details class="guide-item"><summary><span data-i18n="stopmoGuideTitle">Stop motion &amp; animated cursors</span></summary>
+          <div class="guide-sub">
+            <p class="guide-lead" data-i18n="stopmoLead">An animated cursor = a set of still frames + a playback speed, looping in order.</p>
+            <details class="guide-item"><summary><span data-i18n="smS1">What stop motion is</span></summary><p data-i18n="sm1">Play still pictures quickly, one after another, and the still image starts to "move" — an animated cursor works on exactly the same principle</p></details>
+            <details class="guide-item"><summary><span data-i18n="smS2">Still frames</span></summary><p data-i18n="sm2">Each still picture is one frame. Change only a little between frames and the motion looks smooth; the finer the motion, the more frames you need</p></details>
+            <details class="guide-item"><summary><span data-i18n="smS3">Frame rate (speed)</span></summary><p data-i18n="sm3">How many frames play per second: faster switching looks smoother, slower feels choppier. A cursor doesn't need many — a few looping frames are enough; set the speed with the Preview panel's ms/frame (smaller = faster, one value shared by all frames)</p></details>
+            <details class="guide-item"><summary><span data-i18n="smS4">Persistence of vision</span></summary><p data-i18n="sm4">Your eye holds each picture for a split second after it's gone, so quickly switched stills blend into motion in your brain — this is why stop motion works at all</p></details>
+            <details class="guide-item"><summary><span data-i18n="smS5">Onion skin</span></summary><p data-i18n="sm5">Overlaying a neighboring frame translucently on the canvas, so you draw the next frame against the last one and keep the change between frames under control. Built into this tool: the translucent pixels on the canvas are the next frame's onion skin</p></details>
+            <details class="guide-item"><summary><span data-i18n="smS6">How this tool maps to it</span></summary><p data-i18n="sm6">Canvas: paint one frame = one still picture. Sequence bar: all frames laid out in order — that order is the playback order. Preview: watch it move and tune ms/frame. Export .ani: packs the frames + speed into an animated cursor (.cur exports a single still frame instead)</p></details>
+          </div>
+        </details>
+        <details class="guide-item"><summary><span data-i18n="basicsS2">The hotspot</span></summary><p data-i18n="basics2">The hotspot (red cross) is the single pixel that actually clicks. Put it on the tip of your arrow/pen — if it's wrong, every click lands offset</p></details>
+        <details class="guide-item"><summary><span data-i18n="basicsS3">Installing an exported cursor</span></summary><p data-i18n="basics3">To use an exported file: Windows Settings → Mouse → Additional mouse settings → Pointers tab → pick a role → Browse → choose your .cur/.ani → Apply</p></details>
+      </div>
+      <div class="guide-list">
+        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg><span data-i18n="guideS1">Paint &amp; pick colors</span></summary><p data-i18n="guide1">Left-click on the canvas to paint (PAINT, the pencil) or pick a color (PICK, the dropper)</p></details>
+        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg><span data-i18n="guideS2">Eraser &amp; brush size</span></summary><p data-i18n="guide2">ERASER wipes pixels back to transparent; the Brush size slider (or keys 1/2/3) sets the size PAINT and ERASER share</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS3">Frames</span></summary><p data-i18n="guide3">◀ ▶ switch frames, ＋ add, ⧉ duplicate current frame, ✕ delete — or click a thumbnail in the Sequence bar below</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS4">Onion skin</span></summary><p data-i18n="guide4">The translucent pixels on the canvas are the next frame's onion skin</p></details>
+        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg><span data-i18n="guideS5">Hotspot (click point)</span></summary><p data-i18n="guide5">The red cross is the hotspot (the click point). Click the crosshair HOTSPOT button to enter hotspot mode, then click/drag on the canvas to move it; switch back to PAINT so you can't nudge it by accident</p></details>
+        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg><span data-i18n="guideS6">Select, copy &amp; paste</span></summary><p data-i18n="guide6">SELECT (dashed square): drag to marquee a region, Copy (Ctrl+C), then Paste (Ctrl+V) and click where the copy's top-left should go — a ghost preview follows the pointer. Works across frames (copy, switch frame, paste); transparent pixels don't overwrite; Esc cancels; one paste = one undo step</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS7">Recent colors</span></summary><p data-i18n="guide7">The recent-colors row remembers the last 8 colors you painted with — click to reuse</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS8">Undo / redo</span></summary><p data-i18n="guide8">↶/↷ or Ctrl+Z / Ctrl+Y: undo, redo (one stroke = one step)</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS9">Import</span></summary><p data-i18n="guide9">Import (in the File menu) loads a local .cur/.ani (32×32, 32-bit), replacing the current project — undoable</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS10">Export .cur / .ani</span></summary><p data-i18n="guide10">Export .cur saves the current frame; Export .ani saves all frames as an animation at the Preview panel's ms/frame rate (both include the hotspot). Both live in the File menu</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS11">Reorder panels</span></summary><p data-i18n="guide11">Hold a panel's title to drag it left/right and reorder the panels</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS12">Try cursor (live preview)</span></summary><p data-i18n="guide12">"Try cursor" in the top bar turns your artwork into the real cursor — inside this page only: leave the window or switch apps and your system cursor is back (no install, works on Mac too). Animations play by swapping the image at the Preview panel's ms/frame. Engine support: works in Chrome and Safari; on Safari the swap cadence of the animation can depend on mouse movement (the cursor may hold its current frame while the mouse is still)</p></details>
+      </div>
+    </section>
+
+    <!-- Canvas panel -->
+    <section class="panel" id="panel-canvas">
+      <h2 data-i18n="canvasTitle">Canvas</h2>
+      <div class="canvas-toolbar">
+        <span id="frame-label">Frame 1/1</span>
+        <button id="btn-prev" data-tip="Previous frame" data-i18n-tip="prevTitle">◀</button>
+        <button id="btn-next" data-tip="Next frame" data-i18n-tip="nextTitle">▶</button>
+        <button id="btn-add" data-tip="Add a blank frame after this one" data-i18n-tip="addTitle">＋</button>
+        <button id="btn-dup" data-tip="Duplicate the current frame" data-i18n-tip="dupTitle">⧉</button>
+        <button id="btn-del" data-tip="Delete the current frame" data-i18n-tip="delTitle">✕</button>
+      </div>
+      <canvas id="editor" width="384" height="384"></canvas>
+      <div class="canvas-buttons">
+        <!-- Tool buttons are icon-only (owner's call, item 4 / option A): monochrome
+             inline SVGs using currentColor, so the global button.active black/white
+             inversion recolors them for free. Names + shortcuts live in the tooltip,
+             which applyI18n also copies to aria-label for text-less buttons. -->
+        <button id="btn-paint" class="active tool-btn" data-tip="PAINT — left-click the canvas to draw (B)" data-i18n-tip="paintTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg></button>
+        <button id="btn-eraser" class="tool-btn" data-tip="ERASER — erase pixels back to transparent (E)" data-i18n-tip="eraserTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg></button>
+        <button id="btn-pick" class="tool-btn" data-tip="PICK — grab a color from the canvas (I)" data-i18n-tip="pickTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="14.5" cy="5.5" r="3.2"/><path d="M10.5 7l2 2L5 16.5H3v-2L10.5 7z"/></svg></button>
+        <button id="btn-hotspot" class="tool-btn" data-tip="HOTSPOT — drag the red click-point cross (H)" data-i18n-tip="hotspotTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg></button>
+        <button id="btn-select" class="tool-btn" data-tip="SELECT — drag to marquee a region (S)" data-i18n-tip="selectTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg></button>
+        <button id="btn-copy" data-tip="Copy the selected region (Ctrl+C)" data-i18n="copy" data-i18n-tip="copyTitle" disabled>Copy</button>
+        <button id="btn-paste" data-tip="Paste: click on the canvas to place the copy (Ctrl+V)" data-i18n="paste" data-i18n-tip="pasteTitle" disabled>Paste</button>
+        <span class="brush-group">
+          <!-- v0.12: the three size buttons became a 3-step slider (owner's request) -->
+          <span class="brush-label" data-i18n="brush">Brush size</span>
+          <input id="brush-size" type="range" min="1" max="3" step="1" value="1"
+                 data-tip="Brush size: 1–3 px square (keys 1/2/3)" data-i18n-tip="brushSliderTitle" />
+          <span id="brush-size-val">1×1</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Colors panel: wheel + lightness slider + presets + recent colors + hex -->
+    <section class="panel" id="panel-colors">
+      <h2 data-i18n="colorsTitle">Colors</h2>
+      <canvas id="wheel" width="140" height="140" data-tip="Click/drag to pick hue & saturation" data-i18n-tip="wheelTitle"></canvas>
+      <label id="lightness-row"><span data-i18n="lightness">Lightness </span><input id="lightness" type="range" min="0" max="100" value="50" /></label>
+      <div id="palette"></div>
+      <label class="section-label" data-i18n="recentColors">Recent colors (last 8 painted)</label>
+      <div id="temp-palette"></div>
+      <label><span data-i18n="hex">Hex </span><input id="hex-input" type="text" value="#000000" size="8" /></label>
+      <div id="current-color" data-tip="Current color" data-i18n-tip="currentColorTitle"></div>
+    </section>
+
+    <!-- Preview panel -->
+    <section class="panel" id="panel-preview">
+      <h2 data-i18n="previewTitle">Preview</h2>
+      <canvas id="preview" width="128" height="128"></canvas>
+      <div class="preview-size">
+        <button id="preview-zoom" class="active" data-tip="Enlarged ×4 preview" data-i18n-tip="previewZoomTitle">×4</button>
+        <button id="preview-actual" data-tip="Actual cursor size (32×32)" data-i18n-tip="previewActualTitle">1:1</button>
+      </div>
+      <label><span data-i18n="msFrame">ms/frame </span><input id="frame-ms" type="number" value="120" min="20" step="10" /></label>
+      <button id="btn-play" data-tip="Play / stop the animation preview" data-i18n-tip="playTitle">▶ Loop</button>
+    </section>
+
+    <!-- Sequence bar: frame thumbnails timeline (full-width strip) -->
+    <section class="panel" id="panel-sequence">
+      <h2 data-i18n="sequenceTitle">Sequence</h2>
+      <div id="seq-strip"></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

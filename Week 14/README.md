@@ -1,0 +1,198 @@
+# AniCur — DIY Animated Cursor Editor (v0.12)
+
+(Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
+
+Draw pixel cursors and multi-frame animations in the browser, export real
+Windows `.cur` / `.ani` files. Pure static page: no framework, no build step —
+`index.html` + ES modules is everything.
+
+## How to run
+
+1. Open this folder in VS Code and install the **Live Server** extension;
+2. Right-click `index.html` → *Open with Live Server*;
+3. The browser opens — painting, frame switching, Save and ▶ Loop preview all work.
+
+(No Live Server? `npx serve .` or any static server works too.
+Note you can't just double-click index.html — browsers block ES modules on `file://`.)
+
+## Structure (who owns what)
+
+| File | Responsibility |
+|---|---|
+| `js/state.js` | **Single source of truth**: frames, active frame, color, tool, hotspot, undo/redo stacks. Panels only read/write it and subscribe to its events |
+| `js/canvas-panel.js` | Pixel canvas: rendering (checkerboard → next-frame onion skin → current frame → grid → hotspot cross → selection marquee / paste ghost), paint/pick, hotspot drag in HOTSPOT mode, region select / copy / paste in SELECT mode |
+| `js/frames.js` | Frame navigation: ◀ ▶ ＋ ⧉ ✕ |
+| `js/colors-panel.js` | Color wheel (angle=hue, radius=saturation, slider=lightness) + 16 presets + recent colors (last 8) + hex |
+| `js/preview-panel.js` | Loop playback preview with ×4 / 1:1 (actual cursor size) toggle; writes ms/frame into shared state (the .ani export uses it too) |
+| `js/sequence-panel.js` | Sequence bar: one thumbnail per frame (click to jump, ＋ to add), redrawn from state events |
+| `js/encoder/cur.js` | One frame → `.cur` bytes (pure function; no DOM, no state events) |
+| `js/encoder/ani.js` | Frames → `.ani` bytes (RIFF ACON container embedding one .cur per frame) |
+| `js/decoder/cur.js` | `.cur` bytes → pixels + hotspot (inverse of the encoder; clear errors outside the supported range) |
+| `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
+| `js/panel-drag.js` | Panel drag reordering (hold a title to drag; order kept in localStorage; pure layout, never touches state) |
+| `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
+| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts; Style menu: 3 pixel themes; undo-redo); keyboard shortcuts + cheat sheet |
+
+**Iron rule: panel modules never import each other.** To communicate, write to
+state and listen for its events.
+
+## Done / to do
+
+- [x] 32×32 canvas, paint/erase/pick, checkerboard transparency
+- [x] Multi-frame: add / duplicate / delete / switch
+- [x] Preset palette + hex
+- [x] Loop preview (adjustable ms/frame)
+- [x] localStorage Save/restore
+- [x] `js/encoder/cur.js` — single-frame .cur packing (6+16+40-byte headers + bottom-up BGRA + AND mask)
+- [x] Top-bar Export .cur (current frame + hotspot)
+- [x] Panel drag reordering (hold a panel title, drag left/right)
+- [x] Color wheel (presets kept)
+- [x] Onion skin: next frame shown under the current frame, above the checkerboard
+- [x] Hotspot cross: defaults to (0,0), movable with the HOTSPOT ✛ tool; written into .cur/.ani exports
+- [x] `js/encoder/ani.js` — RIFF `ACON` packing of all frames + top-bar Export .ani
+- [x] Recent colors: auto-remembers the last 8 painted colors (deduped, newest first), click to reuse, saved with the project
+- [x] Undo/redo: ↶↷ buttons + Ctrl+Z / Ctrl+Y (one stroke / frame op = one step, up to 50)
+- [x] Import local .cur/.ani: supports 32×32, 32bpp, uncompressed (what this tool exports, and most modern cursor files); anything else gets a clear error
+- [x] Region select & copy on the canvas: SELECT ⬚ marquee, Copy/Paste buttons
+      + Ctrl+C/V, click places the copy (ghost preview), clipboard survives
+      frame switches, transparent pixels don't overwrite (stamp semantics),
+      Esc cancels, one paste = one undo step
+- [x] Language toggle (top-right 中文/EN button): all UI text, Guide, tooltips
+      and dialogs switch between English and Chinese; the choice is an app
+      preference saved in its own localStorage key, independent of projects.
+      Decoder error messages stay English (technical strings, like the code)
+- [x] ERASER 🧽 as an explicit tool (replaces the Transp/Solid toggle, which
+      user testing showed was only readable if you knew the implementation)
+- [x] Brush size 1/2/3 px, shared by PAINT and ERASER (odd sizes center on the
+      clicked cell; size 2 extends right/down)
+- [x] Hover tooltips on every toolbar button (frame ops incl. delete, New,
+      play), bilingual like the rest of the UI
+- [x] Sequence bar: full-width strip of frame thumbnails (live-updating,
+      active frame highlighted, click to jump, ＋ tile to add); panels saved
+      before it existed keep it at its default bottom position
+- [x] Preview ×4 / 1:1 toggle — 1:1 shows the cursor at its real on-screen
+      size (32×32, centered), also while the animation is playing
+- [x] Shortcut keys: B/E/I/H/S tools, 1/2/3 brush, ←/→ frames, N/D/Delete
+      frame ops; ? (or the ⌨ button) opens a bilingual cheat-sheet overlay;
+      all ignored while typing in a text field
+- [x] Local project list (pure frontend, no login): Save stores under the
+      current file name in a localStorage map; Projects ▾ dropdown lists,
+      loads (undoable) and deletes; the pre-v0.9 single-slot save migrates
+      in automatically and is left untouched
+- [x] "Cursor basics" intro at the top of the Guide: what .cur/.ani are,
+      why the hotspot matters, how to install an exported file
+- [x] ~~Stop Motion placeholder panel~~ → folded into the Guide (see below)
+- [x] Icon-only tool buttons (owner's pick, option A): PAINT/ERASER/PICK/
+      HOTSPOT/SELECT are monochrome inline SVGs (currentColor, so the active
+      black/white inversion recolors them); name + shortcut moved into the
+      bilingual tooltip, which also becomes the aria-label. Pixel-style icon
+      art comes with the whole-page styling pass later
+- [x] Collapsible Guide: every entry shows a short topic phrase with a native
+      `<details>` arrow and expands on click; tool entries carry the same
+      monochrome SVG icons as the Canvas toolbar (no more colored emoji)
+- [x] Topbar File menu: Save, Projects (fly-out submenu), Import, Export .cur,
+      Export .ani and New File collapsed into one dropdown; button ids are
+      unchanged so panel wiring stayed untouched; Esc / outside click closes
+- [x] Topbar Tools menu (owner's pick, option A): show/hide toggles for the
+      Guide and Sequence panels (✓ marks visible; choice saved as an app
+      preference) + the ⌨ shortcuts entry moved in from the top bar
+- [x] "Stop motion & animated cursors" Guide entry (replaces the Stop Motion
+      placeholder panel; owner placed it right below "What .cur/.ani are" in
+      Cursor basics): expands into a one-line summary (animated cursor =
+      still frames + playback speed) + collapsible sub-entries on still
+      frames, frame rate, persistence of vision, onion skin, and how each
+      concept maps onto the Canvas / Sequence / Preview / .ani export modules
+- [x] Whole-page pixel styling (v0.10): all UI colors moved to CSS variables;
+      three switchable themes sampled from the owner's reference images —
+      Teal Night (default) / Amber Dusk / Pink Twilight — picked from the
+      top-right Style ▾ menu (saved as an app preference); banded-gradient
+      page background, square 3px borders + hard-offset shadows, aliased
+      (crispEdges) icons, themed topbar/panels distinct from the backdrop.
+      The transparency checkerboards (Canvas / Preview / Sequence) take a
+      pale low-saturation theme tint (--board-a/--board-b; the canvas reads
+      them at render time and repaints on the state "theme" event) — display
+      only: exports read state.frames, never canvas pixels, so .cur/.ani
+      transparency is untouched. Drawn artwork itself is never recolored.
+      Logo renamed to MOuse7. No CJK pixel font on purpose: headings use a
+      monospace stack for the retro look, Chinese falls back to the system
+      font and stays readable
+- [x] Stepped pixel corners + richer background (v0.10.1): panels, the
+      cheat-sheet and buttons swap their square corners for 3px staircase
+      steps (clip-path polygon + a ::before fill inset by the border width;
+      drop-shadow instead of box-shadow because filters apply after clipping,
+      so the shadow follows the steps). Dropdown menus deliberately keep
+      square corners — the Projects fly-out pokes outside its parent menu and
+      a clip-path would cut it off; sequence thumbnails opt out too. The page
+      background gains two original pixel-art SVG layers over the gradient:
+      a full-height irregular city SILHOUETTE (two depth rows via
+      fill-opacity, a merged dark base mass, only a few dim windows — per
+      the owner's correction it reads as backdrop, tall enough to be covered
+      by the panels and show through the gaps) and faint stepped smoke
+      clouds near the top; colored per theme, generated as data URIs —
+      original rect-grid art, not copies of the owner's reference images,
+      which only informed the palette and the idea. The gradient itself got
+      much richer: 12 hue-shifting hard-stop bands per theme, brightness
+      peaking at the tower-tops zone and darkening again through the city
+      mass so silhouettes stay subtle. Static by design (no animation)
+- [x] Reference-art backdrop + translucent panels (v0.10.3, per the owner's
+      mockup): the page background is now the owner's three reference images
+      (`assets/bg-*.{jpg,png}`, compressed; the amber one is vector-style
+      art pixelated by storing it at a coarse 220px grid and upscaling with
+      `image-rendering: pixelated`; the pink one is one static frame of an
+      animated GIF) on a fixed `body::before` layer, dimmed by a per-theme
+      overlay and blurred 2.5px so panels stay readable. Panels became
+      translucent (82% fill; the Sequence bar 68%, the cheat-sheet 94%),
+      which forced a border rework: the fill is now the element's own
+      background and the border is an opaque staircase RING on `::before`
+      (one `polygon(evenodd, outer…, inner…)` clip), so corner steps are
+      genuinely border-colored. Border "glints": the ring base is a dimmed
+      border tone and the bright accent appears only in seeded-random
+      segments (two repeating-linear-gradients — deterministic, so the
+      pattern never changes between reloads). Buttons keep opaque fills but
+      their fill is clipped by a parallel staircase, making the 2px border
+      uniform through the corners
+- [x] v0.10.4 polish (owner's picks): border highlight is back to full
+      coverage — no random segments — but slightly dimmed (86% of the
+      accent toward the panel tone); panels add `backdrop-filter: blur(3px)`
+      so the backdrop seen through the translucent fill is softly frosted
+- [x] Try cursor (v0.11): a top-bar toggle that applies the artwork as the
+      page's REAL cursor via `cursor: url(png) hx hy, auto` on every element —
+      this page's viewport only; leaving the window restores the OS cursor,
+      so it works on Mac without installing anything. Frames render to PNG
+      data URIs (`js/try-cursor.js` — `frameToPngUri`/`cursorRule` are pure
+      and standalone, ready for the planned "cursor code for your own site"
+      export). Multi-frame projects animate by rewriting one injected <style>
+      at ms/frame (CSS cursors don't play animated images). Live: edits,
+      frame ops, hotspot moves and speed changes update the cursor while
+      trying. Engine note (also in the Guide): Chrome and Safari both accept
+      the mechanism; on Safari the animation's visual swap cadence may depend
+      on mouse movement — to be confirmed on a real Mac
+- [x] v0.12 (user-test feedback round 2, part 1):
+      **Guide accordion** — opening a guide entry auto-collapses every other
+      open entry (ancestors of the opened entry stay open; `toggle` listener
+      in the capture phase, since toggle doesn't bubble).
+      **Custom tooltips at 0.75 s** — the native title bubble's delay isn't
+      tunable, so every hint moved from `title` to a `data-tip` attribute
+      (`data-i18n-title` → `data-i18n-tip`; dynamic tips in sequence/colors/
+      projects follow) and `js/tooltip.js` draws one themed bubble: 750 ms
+      hover delay, viewport-clamped, flips above when there's no room below,
+      hides on click/scroll/Esc; applyI18n still copies the tip to aria-label
+      on icon-only buttons.
+      **Brush size slider** — "Brush/笔刷" label renamed "Brush size/笔刷大小";
+      the three size buttons became a 3-step range slider (1–3, live while
+      dragging, synced with keys 1/2/3 via the shared "tool" event); a small
+      `n×n` readout sits beside it
+- [ ] Onion-skin previous-frame option / toggle
+
+## Installing a .cur / .ani to verify
+
+1. Draw something (a .ani needs at least two frames — check it with ▶ Loop and
+   tune ms/frame) → top bar **Export .cur** (static, current frame) or
+   **Export .ani** (animated, all frames);
+2. Windows: Settings → Bluetooth & devices → Mouse → Additional mouse settings
+   → Pointers (or Control Panel → Mouse → Pointers), pick a role → **Browse** →
+   select the downloaded file → Apply. The same Browse dialog accepts both
+   `.cur` and `.ani`;
+3. The hotspot is the red cross on the canvas (top-left by default) — click
+   HOTSPOT ✛ and drag it to the pen tip / arrow point before exporting
+   (all frames of a .ani share one hotspot).
