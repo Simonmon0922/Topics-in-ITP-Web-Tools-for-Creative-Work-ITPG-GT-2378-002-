@@ -208,7 +208,8 @@ const btnHotspot = document.getElementById("btn-hotspot");
 const btnSelect = document.getElementById("btn-select");
 const btnCopy = document.getElementById("btn-copy");
 const btnPaste = document.getElementById("btn-paste");
-const brushBtns = [1, 2, 3].map((n) => document.getElementById(`brush-${n}`));
+const brushSlider = document.getElementById("brush-size");
+const brushVal = document.getElementById("brush-size-val");
 
 btnPaint.addEventListener("click", () => state.setTool("paint"));
 btnEraser.addEventListener("click", () => state.setTool("eraser"));
@@ -218,7 +219,8 @@ btnSelect.addEventListener("click", () => state.setTool("select"));
 btnCopy.addEventListener("click", copySelection);
 btnPaste.addEventListener("click", startPaste);
 
-brushBtns.forEach((b, i) => b.addEventListener("click", () => state.setBrushSize(i + 1)));
+// "input", not "change": the size updates live while the thumb is dragged
+brushSlider.addEventListener("input", () => state.setBrushSize(Number(brushSlider.value)));
 
 function syncButtons() {
   btnPaint.classList.toggle("active", state.tool === "paint");
@@ -226,7 +228,8 @@ function syncButtons() {
   btnPick.classList.toggle("active", state.tool === "pick");
   btnHotspot.classList.toggle("active", state.tool === "hotspot");
   btnSelect.classList.toggle("active", state.tool === "select");
-  brushBtns.forEach((b, i) => b.classList.toggle("active", state.brushSize === i + 1));
+  brushSlider.value = state.brushSize; // keys 1/2/3 move the slider too
+  brushVal.textContent = `${state.brushSize}×${state.brushSize}`;
   // leaving the select tool drops the marquee (the clipboard is kept, so you
   // can still Paste later — it re-enters select mode by itself)
   if (state.tool !== "select") clearSelectionUI();

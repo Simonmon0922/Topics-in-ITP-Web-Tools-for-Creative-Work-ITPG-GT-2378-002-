@@ -16,37 +16,37 @@
          dropdown; the buttons keep their ids, so all existing wiring in main.js
          is untouched. Projects opens as a fly-out submenu to the right. -->
     <span id="file-wrap" class="menu-wrap">
-      <button id="btn-file" title="File operations: save, projects, import, export, new" data-i18n="file" data-i18n-title="fileTitle">File ▾</button>
+      <button id="btn-file" data-tip="File operations: save, projects, import, export, new" data-i18n="file" data-i18n-tip="fileTitle">File ▾</button>
       <div id="file-menu" class="menu-list" hidden>
-        <button id="btn-save" title="Save to browser localStorage" data-i18n="save" data-i18n-title="saveTitle">Save</button>
+        <button id="btn-save" data-tip="Save to browser localStorage" data-i18n="save" data-i18n-tip="saveTitle">Save</button>
         <span id="projects-wrap">
-          <button id="btn-projects" title="Saved projects (browser localStorage)" data-i18n="projects" data-i18n-title="projectsTitle">Projects ▸</button>
+          <button id="btn-projects" data-tip="Saved projects (browser localStorage)" data-i18n="projects" data-i18n-tip="projectsTitle">Projects ▸</button>
           <div id="projects-list" hidden></div>
         </span>
-        <button id="btn-import" title="Import a local .cur / .ani (replaces the current project)" data-i18n="import" data-i18n-title="importTitle">Import</button>
-        <button id="btn-export" title="Export the current frame as a .cur file" data-i18n="exportCur" data-i18n-title="exportCurTitle">Export .cur</button>
-        <button id="btn-export-ani" title="Export all frames as a .ani animated cursor" data-i18n="exportAni" data-i18n-title="exportAniTitle">Export .ani</button>
-        <button id="btn-new" title="Clear everything and start a new project" data-i18n="newFile" data-i18n-title="newTitle">New File</button>
+        <button id="btn-import" data-tip="Import a local .cur / .ani (replaces the current project)" data-i18n="import" data-i18n-tip="importTitle">Import</button>
+        <button id="btn-export" data-tip="Export the current frame as a .cur file" data-i18n="exportCur" data-i18n-tip="exportCurTitle">Export .cur</button>
+        <button id="btn-export-ani" data-tip="Export all frames as a .ani animated cursor" data-i18n="exportAni" data-i18n-tip="exportAniTitle">Export .ani</button>
+        <button id="btn-new" data-tip="Clear everything and start a new project" data-i18n="newFile" data-i18n-tip="newTitle">New File</button>
       </div>
     </span>
     <input id="import-file" type="file" accept=".cur,.ani" hidden />
-    <button id="btn-undo" title="Undo (Ctrl+Z)" data-i18n-title="undoTitle" disabled>↶</button>
-    <button id="btn-redo" title="Redo (Ctrl+Y)" data-i18n-title="redoTitle" disabled>↷</button>
+    <button id="btn-undo" data-tip="Undo (Ctrl+Z)" data-i18n-tip="undoTitle" disabled>↶</button>
+    <button id="btn-redo" data-tip="Redo (Ctrl+Y)" data-i18n-tip="redoTitle" disabled>↷</button>
     <!-- Tools menu (owner's pick, option A): show/hide toggles for the
          non-core panels + the ⌨ cheat-sheet entry moved in from the top bar.
          The ✓ sits in its own span because data-i18n wipes a label's children. -->
     <span id="tools-wrap" class="menu-wrap">
-      <button id="btn-tools" data-i18n="tools" data-i18n-title="toolsTitle">Tools ▾</button>
+      <button id="btn-tools" data-i18n="tools" data-i18n-tip="toolsTitle">Tools ▾</button>
       <div id="tools-menu" class="menu-list" hidden>
         <button class="panel-toggle" data-panel="panel-guide"><span class="mi-check">✓</span> <span data-i18n="guideTitle">Guide</span></button>
         <button class="panel-toggle" data-panel="panel-sequence"><span class="mi-check">✓</span> <span data-i18n="sequenceTitle">Sequence</span></button>
-        <button id="btn-keys" title="Keyboard shortcuts (?)" data-i18n-title="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
+        <button id="btn-keys" data-tip="Keyboard shortcuts (?)" data-i18n-tip="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
       </div>
     </span>
     <!-- Style menu (v0.10): three pixel themes sampled from the owner's
          reference images; radio pick, saved as an app preference. -->
     <span id="theme-wrap" class="menu-wrap">
-      <button id="btn-theme" data-i18n="themeBtn" data-i18n-title="themeTitle">Style ▾</button>
+      <button id="btn-theme" data-i18n="themeBtn" data-i18n-tip="themeTitle">Style ▾</button>
       <div id="theme-menu" class="menu-list" hidden>
         <button class="theme-pick" data-theme="teal"><span class="mi-check">✓</span> <span data-i18n="themeTeal">Teal Night</span></button>
         <button class="theme-pick" data-theme="amber"><span class="mi-check">✓</span> <span data-i18n="themeAmber">Amber Dusk</span></button>
@@ -55,8 +55,8 @@
     </span>
     <!-- Try cursor (v0.11): page-viewport-only live preview of the artwork as
          the real cursor; animation simulated by frame swapping. -->
-    <button id="btn-try-cursor" data-i18n="tryCursor" data-i18n-title="tryCursorTitle">Try cursor</button>
-    <button id="btn-lang" title="中文 / English">中文</button>
+    <button id="btn-try-cursor" data-i18n="tryCursor" data-i18n-tip="tryCursorTitle">Try cursor</button>
+    <button id="btn-lang" data-tip="中文 / English">中文</button>
   </header>
 
   <!-- Keyboard shortcut cheat sheet (toggled with ? or the ⌨ button) -->
@@ -109,7 +109,7 @@
       </div>
       <div class="guide-list">
         <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg><span data-i18n="guideS1">Paint &amp; pick colors</span></summary><p data-i18n="guide1">Left-click on the canvas to paint (PAINT, the pencil) or pick a color (PICK, the dropper)</p></details>
-        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg><span data-i18n="guideS2">Eraser &amp; brush size</span></summary><p data-i18n="guide2">ERASER wipes pixels back to transparent; the 1/2/3 buttons set the brush size for PAINT and ERASER</p></details>
+        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg><span data-i18n="guideS2">Eraser &amp; brush size</span></summary><p data-i18n="guide2">ERASER wipes pixels back to transparent; the Brush size slider (or keys 1/2/3) sets the size PAINT and ERASER share</p></details>
         <details class="guide-item"><summary><span data-i18n="guideS3">Frames</span></summary><p data-i18n="guide3">◀ ▶ switch frames, ＋ add, ⧉ duplicate current frame, ✕ delete — or click a thumbnail in the Sequence bar below</p></details>
         <details class="guide-item"><summary><span data-i18n="guideS4">Onion skin</span></summary><p data-i18n="guide4">The translucent pixels on the canvas are the next frame's onion skin</p></details>
         <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg><span data-i18n="guideS5">Hotspot (click point)</span></summary><p data-i18n="guide5">The red cross is the hotspot (the click point). Click the crosshair HOTSPOT button to enter hotspot mode, then click/drag on the canvas to move it; switch back to PAINT so you can't nudge it by accident</p></details>
@@ -128,11 +128,11 @@
       <h2 data-i18n="canvasTitle">Canvas</h2>
       <div class="canvas-toolbar">
         <span id="frame-label">Frame 1/1</span>
-        <button id="btn-prev" title="Previous frame" data-i18n-title="prevTitle">◀</button>
-        <button id="btn-next" title="Next frame" data-i18n-title="nextTitle">▶</button>
-        <button id="btn-add" title="Add a blank frame after this one" data-i18n-title="addTitle">＋</button>
-        <button id="btn-dup" title="Duplicate the current frame" data-i18n-title="dupTitle">⧉</button>
-        <button id="btn-del" title="Delete the current frame" data-i18n-title="delTitle">✕</button>
+        <button id="btn-prev" data-tip="Previous frame" data-i18n-tip="prevTitle">◀</button>
+        <button id="btn-next" data-tip="Next frame" data-i18n-tip="nextTitle">▶</button>
+        <button id="btn-add" data-tip="Add a blank frame after this one" data-i18n-tip="addTitle">＋</button>
+        <button id="btn-dup" data-tip="Duplicate the current frame" data-i18n-tip="dupTitle">⧉</button>
+        <button id="btn-del" data-tip="Delete the current frame" data-i18n-tip="delTitle">✕</button>
       </div>
       <canvas id="editor" width="384" height="384"></canvas>
       <div class="canvas-buttons">
@@ -140,18 +140,19 @@
              inline SVGs using currentColor, so the global button.active black/white
              inversion recolors them for free. Names + shortcuts live in the tooltip,
              which applyI18n also copies to aria-label for text-less buttons. -->
-        <button id="btn-paint" class="active tool-btn" title="PAINT — left-click the canvas to draw (B)" data-i18n-title="paintTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg></button>
-        <button id="btn-eraser" class="tool-btn" title="ERASER — erase pixels back to transparent (E)" data-i18n-title="eraserTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg></button>
-        <button id="btn-pick" class="tool-btn" title="PICK — grab a color from the canvas (I)" data-i18n-title="pickTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="14.5" cy="5.5" r="3.2"/><path d="M10.5 7l2 2L5 16.5H3v-2L10.5 7z"/></svg></button>
-        <button id="btn-hotspot" class="tool-btn" title="HOTSPOT — drag the red click-point cross (H)" data-i18n-title="hotspotTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg></button>
-        <button id="btn-select" class="tool-btn" title="SELECT — drag to marquee a region (S)" data-i18n-title="selectTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg></button>
-        <button id="btn-copy" title="Copy the selected region (Ctrl+C)" data-i18n="copy" data-i18n-title="copyTitle" disabled>Copy</button>
-        <button id="btn-paste" title="Paste: click on the canvas to place the copy (Ctrl+V)" data-i18n="paste" data-i18n-title="pasteTitle" disabled>Paste</button>
+        <button id="btn-paint" class="active tool-btn" data-tip="PAINT — left-click the canvas to draw (B)" data-i18n-tip="paintTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg></button>
+        <button id="btn-eraser" class="tool-btn" data-tip="ERASER — erase pixels back to transparent (E)" data-i18n-tip="eraserTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg></button>
+        <button id="btn-pick" class="tool-btn" data-tip="PICK — grab a color from the canvas (I)" data-i18n-tip="pickTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="14.5" cy="5.5" r="3.2"/><path d="M10.5 7l2 2L5 16.5H3v-2L10.5 7z"/></svg></button>
+        <button id="btn-hotspot" class="tool-btn" data-tip="HOTSPOT — drag the red click-point cross (H)" data-i18n-tip="hotspotTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg></button>
+        <button id="btn-select" class="tool-btn" data-tip="SELECT — drag to marquee a region (S)" data-i18n-tip="selectTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg></button>
+        <button id="btn-copy" data-tip="Copy the selected region (Ctrl+C)" data-i18n="copy" data-i18n-tip="copyTitle" disabled>Copy</button>
+        <button id="btn-paste" data-tip="Paste: click on the canvas to place the copy (Ctrl+V)" data-i18n="paste" data-i18n-tip="pasteTitle" disabled>Paste</button>
         <span class="brush-group">
-          <span class="brush-label" data-i18n="brush">Brush</span>
-          <button id="brush-1" class="brush-btn active" title="Brush size 1×1" data-i18n-title="brushTitle1">1</button>
-          <button id="brush-2" class="brush-btn" title="Brush size 2×2" data-i18n-title="brushTitle2">2</button>
-          <button id="brush-3" class="brush-btn" title="Brush size 3×3" data-i18n-title="brushTitle3">3</button>
+          <!-- v0.12: the three size buttons became a 3-step slider (owner's request) -->
+          <span class="brush-label" data-i18n="brush">Brush size</span>
+          <input id="brush-size" type="range" min="1" max="3" step="1" value="1"
+                 data-tip="Brush size: 1–3 px square (keys 1/2/3)" data-i18n-tip="brushSliderTitle" />
+          <span id="brush-size-val">1×1</span>
         </span>
       </div>
     </section>
@@ -159,13 +160,13 @@
     <!-- Colors panel: wheel + lightness slider + presets + recent colors + hex -->
     <section class="panel" id="panel-colors">
       <h2 data-i18n="colorsTitle">Colors</h2>
-      <canvas id="wheel" width="140" height="140" title="Click/drag to pick hue & saturation" data-i18n-title="wheelTitle"></canvas>
+      <canvas id="wheel" width="140" height="140" data-tip="Click/drag to pick hue & saturation" data-i18n-tip="wheelTitle"></canvas>
       <label id="lightness-row"><span data-i18n="lightness">Lightness </span><input id="lightness" type="range" min="0" max="100" value="50" /></label>
       <div id="palette"></div>
       <label class="section-label" data-i18n="recentColors">Recent colors (last 8 painted)</label>
       <div id="temp-palette"></div>
       <label><span data-i18n="hex">Hex </span><input id="hex-input" type="text" value="#000000" size="8" /></label>
-      <div id="current-color" title="Current color" data-i18n-title="currentColorTitle"></div>
+      <div id="current-color" data-tip="Current color" data-i18n-tip="currentColorTitle"></div>
     </section>
 
     <!-- Preview panel -->
@@ -173,11 +174,11 @@
       <h2 data-i18n="previewTitle">Preview</h2>
       <canvas id="preview" width="128" height="128"></canvas>
       <div class="preview-size">
-        <button id="preview-zoom" class="active" title="Enlarged ×4 preview" data-i18n-title="previewZoomTitle">×4</button>
-        <button id="preview-actual" title="Actual cursor size (32×32)" data-i18n-title="previewActualTitle">1:1</button>
+        <button id="preview-zoom" class="active" data-tip="Enlarged ×4 preview" data-i18n-tip="previewZoomTitle">×4</button>
+        <button id="preview-actual" data-tip="Actual cursor size (32×32)" data-i18n-tip="previewActualTitle">1:1</button>
       </div>
       <label><span data-i18n="msFrame">ms/frame </span><input id="frame-ms" type="number" value="120" min="20" step="10" /></label>
-      <button id="btn-play" title="Play / stop the animation preview" data-i18n-title="playTitle">▶ Loop</button>
+      <button id="btn-play" data-tip="Play / stop the animation preview" data-i18n-tip="playTitle">▶ Loop</button>
     </section>
 
     <!-- Sequence bar: frame thumbnails timeline (full-width strip) -->

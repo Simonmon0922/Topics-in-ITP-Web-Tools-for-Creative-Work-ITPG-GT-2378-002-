@@ -8,6 +8,7 @@ import { initPreviewPanel } from "./preview-panel.js";
 import { initSequencePanel } from "./sequence-panel.js";
 import { initPanelDrag } from "./panel-drag.js";
 import { initTryCursor } from "./try-cursor.js";
+import { initTooltip } from "./tooltip.js";
 import { encodeCur } from "./encoder/cur.js";
 import { encodeAni } from "./encoder/ani.js";
 import { decodeCur } from "./decoder/cur.js";
@@ -15,7 +16,7 @@ import { decodeAni } from "./decoder/ani.js";
 import { t } from "./i18n.js";
 
 // ---- language toggle ----
-// Static text carries data-i18n (textContent) / data-i18n-title /
+// Static text carries data-i18n (textContent) / data-i18n-tip /
 // data-i18n-placeholder attributes; dynamic strings (frame label, Loop/Stop,
 // alerts) are translated at the point of use via t(state.lang, key).
 function applyI18n() {
@@ -23,10 +24,12 @@ function applyI18n() {
   document.documentElement.lang = lang === "zh" ? "zh" : "en";
   for (const el of document.querySelectorAll("[data-i18n]"))
     el.textContent = t(lang, el.dataset.i18n);
-  for (const el of document.querySelectorAll("[data-i18n-title]")) {
-    el.title = t(lang, el.dataset.i18nTitle);
+  // hints live in data-tip (custom tooltip, v0.12), never in title — a title
+  // attribute would pop the native bubble on top of ours
+  for (const el of document.querySelectorAll("[data-i18n-tip]")) {
+    el.dataset.tip = t(lang, el.dataset.i18nTip);
     // icon-only buttons have no text: the tooltip doubles as the accessible name
-    if (!el.textContent.trim()) el.setAttribute("aria-label", el.title);
+    if (!el.textContent.trim()) el.setAttribute("aria-label", el.dataset.tip);
   }
   for (const el of document.querySelectorAll("[data-i18n-placeholder]"))
     el.placeholder = t(lang, el.dataset.i18nPlaceholder);
@@ -71,7 +74,7 @@ function renderProjects() {
     const load = document.createElement("button");
     load.className = "projects-load";
     load.textContent = name;
-    load.title = t(state.lang, "projectsLoadTitle");
+    load.dataset.tip = t(state.lang, "projectsLoadTitle");
     load.addEventListener("click", () => {
       state.loadProject(name);
       nameInput.value = state.projectName;
@@ -80,7 +83,7 @@ function renderProjects() {
     const del = document.createElement("button");
     del.className = "projects-del";
     del.textContent = "✕";
-    del.title = t(state.lang, "projectsDelTitle");
+    del.dataset.tip = t(state.lang, "projectsDelTitle");
     del.addEventListener("click", () => {
       if (confirm(t(state.lang, "projectsDelConfirm").replace("{name}", name)))
         state.deleteProject(name);
@@ -183,6 +186,18 @@ window.addEventListener("pointerdown", (e) => {
 });
 if (!["teal", "amber", "pink"].includes(state.theme)) state.theme = "teal";
 applyTheme();
+
+// ---- Guide accordion (v0.12) ----
+// Opening a guide entry closes every other open one, except the opened
+// entry's own ancestors (closing those would hide it). toggle doesn't
+// bubble, so the panel listens in the capture phase.
+const guidePanel = document.getElementById("panel-guide");
+guidePanel.addEventListener("toggle", (e) => {
+  const opened = e.target;
+  if (!(opened instanceof HTMLDetailsElement) || !opened.open) return;
+  for (const d of guidePanel.querySelectorAll("details.guide-item"))
+    if (d !== opened && d.open && !d.contains(opened)) d.open = false;
+}, true);
 
 // ---- shortcut keys + cheat sheet ----
 const cheatsheet = document.getElementById("cheatsheet");
@@ -296,6 +311,7 @@ initPreviewPanel();
 initSequencePanel();
 initPanelDrag();
 initTryCursor();
+initTooltip();
 
 // try to restore the previous project on startup
 if (state.load()) {

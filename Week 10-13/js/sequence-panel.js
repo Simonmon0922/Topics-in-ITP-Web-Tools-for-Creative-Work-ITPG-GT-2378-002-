@@ -24,7 +24,7 @@ function rebuild() {
   state.frames.forEach((pixels, i) => {
     const tile = document.createElement("button");
     tile.className = "seq-tile" + (i === state.activeFrame ? " active" : "");
-    tile.title = t(state.lang, "seqTileTitle").replace("{i}", i + 1);
+    tile.dataset.tip = t(state.lang, "seqTileTitle").replace("{i}", i + 1);
     const c = document.createElement("canvas");
     c.width = SIZE;
     c.height = SIZE;
@@ -38,7 +38,7 @@ function rebuild() {
   const add = document.createElement("button");
   add.className = "seq-tile seq-add";
   add.textContent = "＋";
-  add.title = t(state.lang, "addTitle");
+  add.dataset.tip = t(state.lang, "addTitle");
   add.addEventListener("click", () => state.addFrame());
   strip.appendChild(add);
 }

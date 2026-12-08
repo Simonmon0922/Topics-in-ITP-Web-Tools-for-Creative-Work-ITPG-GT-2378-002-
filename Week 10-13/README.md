@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.11)
+# AniCur — DIY Animated Cursor Editor (v0.12)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -167,6 +167,21 @@ state and listen for its events.
       trying. Engine note (also in the Guide): Chrome and Safari both accept
       the mechanism; on Safari the animation's visual swap cadence may depend
       on mouse movement — to be confirmed on a real Mac
+- [x] v0.12 (user-test feedback round 2, part 1):
+      **Guide accordion** — opening a guide entry auto-collapses every other
+      open entry (ancestors of the opened entry stay open; `toggle` listener
+      in the capture phase, since toggle doesn't bubble).
+      **Custom tooltips at 0.75 s** — the native title bubble's delay isn't
+      tunable, so every hint moved from `title` to a `data-tip` attribute
+      (`data-i18n-title` → `data-i18n-tip`; dynamic tips in sequence/colors/
+      projects follow) and `js/tooltip.js` draws one themed bubble: 750 ms
+      hover delay, viewport-clamped, flips above when there's no room below,
+      hides on click/scroll/Esc; applyI18n still copies the tip to aria-label
+      on icon-only buttons.
+      **Brush size slider** — "Brush/笔刷" label renamed "Brush size/笔刷大小";
+      the three size buttons became a 3-step range slider (1–3, live while
+      dragging, synced with keys 1/2/3 via the shared "tool" event); a small
+      `n×n` readout sits beside it
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify

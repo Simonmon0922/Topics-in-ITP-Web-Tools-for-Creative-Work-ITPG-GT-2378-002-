@@ -126,7 +126,7 @@ function initTempPalette() {
       const c = state.usedColors[i];
       sw.classList.toggle("empty", !c);
       sw.style.background = c ? `rgba(${c[0]},${c[1]},${c[2]},${c[3] / 255})` : "";
-      sw.title = c ? rgbaToHex(c) : "Empty (nothing painted yet)";
+      sw.dataset.tip = c ? rgbaToHex(c) : "Empty (nothing painted yet)";
     });
   }
   state.addEventListener("used", render);
@@ -142,7 +142,7 @@ export function initColorsPanel() {
     const sw = document.createElement("div");
     sw.className = "swatch";
     sw.style.background = hex;
-    sw.title = hex;
+    sw.dataset.tip = hex;
     sw.addEventListener("click", () => state.setColor(hexToRgba(hex)));
     palette.appendChild(sw);
   }
