@@ -10,6 +10,7 @@ import { initPanelLayout, syncPanelColumns } from "./panel-layout.js";
 import { initTryCursor } from "./try-cursor.js";
 import { initTooltip } from "./tooltip.js";
 import { initTour, TOUR_DONE_KEY } from "./tour.js";
+import { buildInstallerZip } from "./installer.js";
 import { encodeCur } from "./encoder/cur.js";
 import { encodeAni } from "./encoder/ani.js";
 import { decodeCur } from "./decoder/cur.js";
@@ -332,6 +333,17 @@ document.getElementById("btn-export").addEventListener("click", () => {
 document.getElementById("btn-export-ani").addEventListener("click", () => {
   const bytes = encodeAni(state.frames, state.msPerFrame, state.hotspot[0], state.hotspot[1]);
   download(bytes, "application/x-navi-animation", `${state.projectName || "cursor"}.ani`);
+});
+
+// v0.17: installer package — same encoders as the plain exports (multi-frame
+// projects get .ani, single-frame .cur), plus install/uninstall .inf + README
+document.getElementById("btn-export-pack").addEventListener("click", () => {
+  const isAni = state.frames.length > 1;
+  const bytes = isAni
+    ? encodeAni(state.frames, state.msPerFrame, state.hotspot[0], state.hotspot[1])
+    : encodeCur(state.pixels, state.hotspot[0], state.hotspot[1]);
+  const zip = buildInstallerZip(bytes, isAni, state.projectName);
+  download(zip, "application/zip", `${state.projectName || "cursor"}-installer.zip`);
 });
 
 document.getElementById("btn-new").addEventListener("click", () => {

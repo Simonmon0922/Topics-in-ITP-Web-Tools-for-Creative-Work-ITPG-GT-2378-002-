@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.16)
+# AniCur — DIY Animated Cursor Editor (v0.17)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -30,6 +30,7 @@ Note you can't just double-click index.html — browsers block ES modules on `fi
 | `js/decoder/cur.js` | `.cur` bytes → pixels + hotspot (inverse of the encoder; clear errors outside the supported range) |
 | `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
 | `js/panel-layout.js` | Tangram panel layout (v0.16): panels live in vertical columns; hold a title and drop on another panel's left/right edge (new column) or top/bottom half (stack); pure layout, never touches state, never persisted |
+| `js/installer.js` | Installer package (v0.17): dependency-free STORE-mode ZIP writer + install.inf / uninstall.inf / README.txt templates; pure functions, main.js hands in the encoded cursor bytes |
 | `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
 | `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts + tour replay; Style menu: 3 pixel themes; undo-redo); keyboard shortcuts + cheat sheet |
 | `js/tour.js` | First-run spotlight walkthrough (v0.14): overlay + travelling ring over Canvas → Colors → Preview, Skip/Next, `anicur-tour-done` localStorage flag, replay via Tools |
@@ -242,6 +243,22 @@ state and listen for its events.
       opened from the Tools menu (Guide, Batch Select) appear as a new
       **rightmost** column (hiding one removes its column); Sequence instead
       shows/hides in place at the bottom
+- [x] v0.17: **Export installer (.zip)** — a new File-menu entry packs the
+      cursor into a ZIP a Windows user can install without this site:
+      `cursor.cur`/`cursor.ani` (single-frame → .cur, multi-frame → .ani,
+      byte-identical to the plain Export buttons), `install.inf`,
+      `uninstall.inf` and a bilingual `README.txt`. Right-click
+      install.inf → "Install" (Windows-native; UAC prompts by itself)
+      copies the cursor into the system Cursors folder and registers a
+      pointer scheme — covering only the Arrow role, other pointers keep
+      the system defaults — then the user picks the scheme in Mouse
+      settings → Pointers and applies. uninstall.inf removes the scheme,
+      the file and the Arrow override. The .inf files are plain readable
+      ASCII with no executable code; the ZIP writer is dependency-free
+      (STORE mode, `js/installer.js`, pure functions). Windows only — the
+      menu tooltip and a new Guide entry both say so and walk the steps.
+      Also: the "Arrange panels" Guide entry now describes the v0.16
+      column layout (the old text still said left/right drag only)
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify
