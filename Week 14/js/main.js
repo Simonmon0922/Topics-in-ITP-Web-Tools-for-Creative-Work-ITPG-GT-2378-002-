@@ -6,7 +6,7 @@ import { initFrames } from "./frames.js";
 import { initColorsPanel } from "./colors-panel.js";
 import { initPreviewPanel } from "./preview-panel.js";
 import { initSequencePanel } from "./sequence-panel.js";
-import { initPanelDrag } from "./panel-drag.js";
+import { initPanelLayout, syncPanelColumns } from "./panel-layout.js";
 import { initTryCursor } from "./try-cursor.js";
 import { initTooltip } from "./tooltip.js";
 import { initTour, TOUR_DONE_KEY } from "./tour.js";
@@ -123,7 +123,7 @@ window.addEventListener("pointerdown", (e) => {
 });
 
 // ---- Tools menu: panel show/hide toggles (owner's pick, option A) ----
-// Pure layout, like panel-drag: no other panel reacts to visibility, so this
+// Pure layout, like panel-layout: no other panel reacts to visibility, so this
 // stays out of state. Stored as an app preference in its own localStorage key.
 const toolsMenu = document.getElementById("tools-menu");
 const HIDDEN_PANELS_KEY = "anicur-hidden-panels";
@@ -143,6 +143,9 @@ function applyPanelVisibility() {
     document.getElementById(id).hidden = hidden;
     b.classList.toggle("on", !hidden);
   }
+  // v0.16: a newly shown panel becomes the rightmost column; a hidden one
+  // leaves its column (no-op before initPanelLayout has run)
+  syncPanelColumns();
 }
 function showSessionPanel(id) {
   sessionShown.add(id);
@@ -344,7 +347,7 @@ initFrames();
 initColorsPanel();
 initPreviewPanel();
 initSequencePanel();
-initPanelDrag();
+initPanelLayout();
 initTryCursor();
 initTooltip();
 

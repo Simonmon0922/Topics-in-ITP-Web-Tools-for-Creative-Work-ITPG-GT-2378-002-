@@ -175,6 +175,24 @@ input, select {
   padding: 14px;
   flex-wrap: wrap;
 }
+/* v0.16 tangram layout: each column is a vertical flex stack; panels keep
+   their content size (flex-start), so a tall column and short columns can
+   coexist without anything stretching or overlapping */
+.pcol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+/* drop slot preview while dragging a panel title */
+#drop-indicator {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  background: var(--panel-border);
+  box-shadow: 0 0 6px var(--panel-border);
+  border-radius: 2px;
+}
 /* Stair-stepped pixel corners (owner's revision): the element's own
    background paints the 3px "border", an inset ::before paints the fill,
    and one clip-path staircases both together. drop-shadow (not box-shadow)

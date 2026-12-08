@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.15)
+# AniCur — DIY Animated Cursor Editor (v0.16)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -29,7 +29,7 @@ Note you can't just double-click index.html — browsers block ES modules on `fi
 | `js/encoder/ani.js` | Frames → `.ani` bytes (RIFF ACON container embedding one .cur per frame) |
 | `js/decoder/cur.js` | `.cur` bytes → pixels + hotspot (inverse of the encoder; clear errors outside the supported range) |
 | `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
-| `js/panel-drag.js` | Panel drag reordering (hold a title to drag; order kept in localStorage; pure layout, never touches state) |
+| `js/panel-layout.js` | Tangram panel layout (v0.16): panels live in vertical columns; hold a title and drop on another panel's left/right edge (new column) or top/bottom half (stack); pure layout, never touches state, never persisted |
 | `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
 | `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts + tour replay; Style menu: 3 pixel themes; undo-redo); keyboard shortcuts + cheat sheet |
 | `js/tour.js` | First-run spotlight walkthrough (v0.14): overlay + travelling ring over Canvas → Colors → Preview, Skip/Next, `anicur-tour-done` localStorage flag, replay via Tools |
@@ -46,7 +46,8 @@ state and listen for its events.
 - [x] localStorage Save/restore
 - [x] `js/encoder/cur.js` — single-frame .cur packing (6+16+40-byte headers + bottom-up BGRA + AND mask)
 - [x] Top-bar Export .cur (current frame + hotspot)
-- [x] Panel drag reordering (hold a panel title, drag left/right)
+- [x] Panel drag reordering (hold a panel title, drag left/right; superseded
+      by the v0.16 tangram layout)
 - [x] Color wheel (presets kept)
 - [x] Onion skin: next frame shown under the current frame, above the checkerboard
 - [x] Hotspot cross: defaults to (0,0), movable with the HOTSPOT ✛ tool; written into .cur/.ani exports
@@ -222,6 +223,25 @@ state and listen for its events.
       the keyboard can no longer reach — and Enter can no longer fire — any
       page control behind the mask; after Done/Skip the keyboard is fully
       restored
+- [x] v0.16 (user-test feedback round 3): **tangram panel layout** —
+      `js/panel-layout.js` replaces `js/panel-drag.js`. Panels now live in
+      vertical columns (`div.pcol` flex stacks inside the `#panels` flex row),
+      so one tall panel can sit beside a stack of short ones (e.g. Preview
+      directly under Colors). Hold a panel title and drop it: on another
+      panel's **left/right edge band** → it becomes a new column on that
+      side; on its **top/bottom half** → it stacks above/below it in that
+      column; an accent bar previews the slot during the drag and the DOM
+      only changes on release. Everything stays in normal document flow —
+      no absolute positioning — so panels can never overlap, by
+      construction. **No persistence** (owner's spec): refresh restores the
+      default left-to-right Canvas → Colors → Preview; the old
+      `anicur-panel-order` key is no longer read (and is cleared). **No
+      edge-resize** (owner's spec): panel sizes stay content-driven; use the
+      browser's Ctrl +/− zoom. The **Sequence bar is pinned** full-width at
+      the bottom — it has no drag handle and can't enter a column. Panels
+      opened from the Tools menu (Guide, Batch Select) appear as a new
+      **rightmost** column (hiding one removes its column); Sequence instead
+      shows/hides in place at the bottom
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify
