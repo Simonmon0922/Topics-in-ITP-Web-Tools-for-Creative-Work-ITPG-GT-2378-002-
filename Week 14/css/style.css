@@ -421,3 +421,28 @@ button.seq-add {
   pointer-events: none; /* the bubble must never steal the hover it describes */
 }
 #app-tooltip[hidden] { display: none; }
+
+/* first-run tour (v0.14): the overlay itself is transparent and just blocks
+   pointer input; the dimming is the spotlight's huge box-shadow, so the ring
+   cut-out stays crisp without any SVG masking */
+#tour-overlay { position: fixed; inset: 0; z-index: 80; }
+#tour-spot {
+  position: absolute;
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.6);
+  outline: 3px solid var(--accent);
+  border-radius: 6px;
+  transition: all 0.25s ease;
+  pointer-events: none; /* clicks must hit the overlay, not fall into the ring */
+}
+#tour-card {
+  position: absolute;
+  width: 280px;
+  background: var(--panel-bg); color: var(--text);
+  border: 2px solid var(--panel-border);
+  box-shadow: 4px 4px 0 var(--panel-shadow);
+  padding: 12px 14px;
+}
+#tour-step-no { font-size: 11px; opacity: 0.75; }
+#tour-card h3 { margin: 4px 0 6px; font-size: 15px; color: var(--accent); }
+#tour-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; }
+#tour-buttons { display: flex; justify-content: space-between; gap: 8px; }

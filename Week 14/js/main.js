@@ -9,6 +9,7 @@ import { initSequencePanel } from "./sequence-panel.js";
 import { initPanelDrag } from "./panel-drag.js";
 import { initTryCursor } from "./try-cursor.js";
 import { initTooltip } from "./tooltip.js";
+import { initTour, TOUR_DONE_KEY } from "./tour.js";
 import { encodeCur } from "./encoder/cur.js";
 import { encodeAni } from "./encoder/ani.js";
 import { decodeCur } from "./decoder/cur.js";
@@ -170,13 +171,23 @@ toolsMenu.addEventListener("click", (e) => {
     }
     applyPanelVisibility();
   } else {
-    toolsMenu.hidden = true; // ⌨ opens the cheat-sheet overlay
+    toolsMenu.hidden = true; // ⌨ cheat-sheet / ▶ tour open their own overlay
   }
 });
 window.addEventListener("pointerdown", (e) => {
   if (!toolsMenu.hidden && !document.getElementById("tools-wrap").contains(e.target))
     toolsMenu.hidden = true;
 });
+// v0.14: a brand-new user starts with the Guide hidden (the tour replaces it;
+// Tools reopens it later). Only on the very first visit — a user who has shown
+// the Guide and reloads keeps it.
+if (!localStorage.getItem(TOUR_DONE_KEY)) {
+  const hiddenIds = loadHiddenPanels();
+  if (!hiddenIds.includes("panel-guide")) {
+    hiddenIds.push("panel-guide");
+    localStorage.setItem(HIDDEN_PANELS_KEY, JSON.stringify(hiddenIds));
+  }
+}
 applyPanelVisibility();
 
 // ---- Style menu: three pixel themes (v0.10) ----
@@ -340,3 +351,4 @@ if (state.load()) {
 }
 
 applyI18n(); // after panel init, so the saved language applies to everything
+initTour(); // last: the tour measures the fully laid-out panels

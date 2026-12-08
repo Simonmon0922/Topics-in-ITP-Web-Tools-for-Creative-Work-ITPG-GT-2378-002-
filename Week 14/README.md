@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.13)
+# AniCur — DIY Animated Cursor Editor (v0.14)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -31,7 +31,8 @@ Note you can't just double-click index.html — browsers block ES modules on `fi
 | `js/decoder/ani.js` | `.ani` bytes → frames + hotspot + frame rate (walks the RIFF, hands each frame to decoder/cur.js) |
 | `js/panel-drag.js` | Panel drag reordering (hold a title to drag; order kept in localStorage; pure layout, never touches state) |
 | `js/i18n.js` | UI string dictionary (English/Chinese) + `t(lang, key)` lookup; the current language lives in state (`state.lang`, "lang" event) |
-| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts; Style menu: 3 pixel themes; undo-redo); keyboard shortcuts + cheat sheet |
+| `js/main.js` | Startup; top bar (File menu: Save/Projects/Import/Export/New; Tools menu: panel show/hide + shortcuts + tour replay; Style menu: 3 pixel themes; undo-redo); keyboard shortcuts + cheat sheet |
+| `js/tour.js` | First-run spotlight walkthrough (v0.14): overlay + travelling ring over Canvas → Colors → Preview, Skip/Next, `anicur-tour-done` localStorage flag, replay via Tools |
 
 **Iron rule: panel modules never import each other.** To communicate, write to
 state and listen for its events.
@@ -198,6 +199,19 @@ state and listen for its events.
       **Sequence add-tile** — dashed accent border + larger accent ＋ so it
       reads as a button, not a frame; its tooltip is now "Add a frame after
       the current one / 从当前帧后增加一帧"
+- [x] v0.14 (user-test feedback round 2, part 3 — final item):
+      **First-run tour** — `js/tour.js`: on the very first load the Guide
+      starts hidden (added once to the hidden-panels pref; Tools reopens it)
+      and a 3-step walkthrough runs: ① Canvas + its tools → ② Colors →
+      ③ Preview & frame rate. A transparent full-screen overlay blocks the
+      page; the dimming is the spotlight's huge box-shadow, so the accent
+      ring cut-out needs no SVG mask, and the card (step counter, title,
+      blurb, Skip / Next-Done) sits below the ring, above it, or beside it
+      when the panel is viewport-tall. Keys are swallowed by a capture-phase
+      window listener during the tour (browser defaults like Tab/Enter/F5
+      survive `stopPropagation`). Finish or Skip sets the
+      `anicur-tour-done` localStorage flag — the tour never auto-runs again —
+      and "▶ Tour / 载入导览" in the Tools menu replays it on demand
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify

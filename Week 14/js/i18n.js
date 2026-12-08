@@ -144,6 +144,19 @@ export const STRINGS = {
     savedAlert: "Saved \"{name}\" to this browser (Projects ▾ to load it back)",
     importFailed: "Import failed: ",
     confirmNew: "Clear the current project? (Unsaved changes will be lost)",
+
+    tourBtn: "▶ Tour",
+    tourBtnTitle: "Replay the first-run walkthrough of the main panels",
+    tourNext: "Next",
+    tourDone: "Done",
+    tourSkip: "Skip",
+    tourStep: "Step {i}/{n}",
+    tourT1: "Canvas",
+    tourB1: "Draw your cursor here. The buttons above switch frames (＋ add, ⧉ duplicate, ✕ delete); below are the PAINT / ERASER / PICK / HOTSPOT tools and the brush-size slider.",
+    tourT2: "Colors",
+    tourB2: "Click the wheel to pick your brush color and use the slider for lightness — or use the presets, your recent colors, or type a hex code.",
+    tourT3: "Preview & frame rate",
+    tourB3: "Watch your cursor live here. “ms/frame” sets how long each frame stays on screen, and ▶ Loop plays the animation.",
   },
 
   zh: {
@@ -286,6 +299,19 @@ export const STRINGS = {
     savedAlert: "已把「{name}」保存到本浏览器（点「项目 ▾」可载入）",
     importFailed: "导入失败：",
     confirmNew: "清空当前项目？（未保存的修改会丢失）",
+
+    tourBtn: "▶ 载入导览",
+    tourBtnTitle: "重看首次载入的功能导览（主要面板逐个介绍）",
+    tourNext: "下一个",
+    tourDone: "完成",
+    tourSkip: "跳过",
+    tourStep: "第 {i}/{n} 步",
+    tourT1: "画布",
+    tourB1: "在这里绘制光标。上方按钮用来切换帧（＋新增、⧉复制、✕删除）；下方是 画笔 / 橡皮擦 / 取色 / 热点 工具和笔刷大小滑块。",
+    tourT2: "颜色",
+    tourB2: "点击色轮选画笔颜色，用滑块调明度——也可以用预设色、最近用色，或直接输入 Hex 色值。",
+    tourT3: "预览与帧速率",
+    tourB3: "在这里实时预览光标效果。「毫秒/帧」控制每一帧停留的时间，▶ 循环 播放动画。",
   },
 };
 
