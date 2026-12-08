@@ -28,10 +28,18 @@ function endTour() {
 
 // The page stays live under the mask; stop every key from reaching the app's
 // shortcut handlers mid-tour (capture on window runs before their bubble
-// listeners). Browser defaults survive stopPropagation, so Tab still moves
-// focus, Enter/Space still press the card's buttons, and F5 still reloads.
+// listeners). Browser defaults survive stopPropagation, so Enter/Space still
+// press the card's buttons and F5 still reloads — but Tab is redirected into
+// a modal focus trap (v0.15): focus cycles between the card's two buttons,
+// so the keyboard can never reach (and Enter can never fire) a page control.
 function trapKeys(e) {
   e.stopPropagation();
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const skip = overlay.querySelector("#tour-skip");
+    const next = overlay.querySelector("#tour-next");
+    (document.activeElement === next ? skip : next).focus();
+  }
 }
 
 function reposition() {

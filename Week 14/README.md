@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.14)
+# AniCur — DIY Animated Cursor Editor (v0.15)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -212,6 +212,16 @@ state and listen for its events.
       survive `stopPropagation`). Finish or Skip sets the
       `anicur-tour-done` localStorage flag — the tour never auto-runs again —
       and "▶ Tour / 载入导览" in the Tools menu replays it on demand
+- [x] v0.15 (owner's trial feedback on v0.14):
+      **First-run English** — when the first-run tour triggers, the language
+      is reset to English even on a browser that had stored 中文 before the
+      tour feature existed (new users were already English by default); the
+      user's later EN/中文 choice is remembered as before.
+      **Tour keyboard lock** — Tab/Shift+Tab now cycle focus between the
+      card's Skip and Next/Done buttons (modal focus trap in `trapKeys`), so
+      the keyboard can no longer reach — and Enter can no longer fire — any
+      page control behind the mask; after Done/Skip the keyboard is fully
+      restored
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify

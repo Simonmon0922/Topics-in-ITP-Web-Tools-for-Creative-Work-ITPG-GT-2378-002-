@@ -187,6 +187,9 @@ if (!localStorage.getItem(TOUR_DONE_KEY)) {
     hiddenIds.push("panel-guide");
     localStorage.setItem(HIDDEN_PANELS_KEY, JSON.stringify(hiddenIds));
   }
+  // v0.15: the first-tour experience is English even on a browser that stored
+  // 中文 before the tour feature existed; the user's later choice is remembered
+  state.setLang("en");
 }
 applyPanelVisibility();
 
