@@ -84,7 +84,7 @@ export const STRINGS = {
     guideS12: "Try cursor (live preview)",
     guide12: "\"Try cursor\" in the top bar turns your artwork into the real cursor — inside this page only: leave the window or switch apps and your system cursor is back (no install, works on Mac too). Animations play by swapping the image at the Preview panel's ms/frame. Engine support: works in Chrome and Safari; on Safari the swap cadence of the animation can depend on mouse movement (the cursor may hold its current frame while the mouse is still)",
     guideS13: "Install on your PC (installer .zip)",
-    guide13: "\"Export installer (.zip)\" in the File menu packs your cursor with an install.inf. Windows only. To install: unzip, right-click install.inf and choose \"Install\" (confirm the system prompt), then open Mouse settings → Pointers, pick the \"AniCur…\" scheme and Apply. To restore: right-click uninstall.inf → \"Install\", then re-apply a default Windows scheme in the same dialog. Note: restoring resets the main (arrow) pointer to the Windows default — if you were using another custom scheme before, re-pick it there. Full steps are in the README.txt inside the ZIP",
+    guide13: "\"Export installer (.zip)\" in the File menu packs your cursor with an install.inf. Windows only. To install: unzip, right-click install.inf and choose \"Install\" (confirm the system prompt), then open Mouse settings → Pointers, pick the \"AniCur…\" scheme and Apply. To restore: right-click uninstall.inf → \"Install\", then re-apply a default Windows scheme in the same dialog. Note: restoring resets the main (arrow) pointer to the Windows default — if you were using another custom scheme before, re-pick it there. If you reopen the Pointers dialog later the scheme box may show \"(None)\" — the AniCur scheme is still in the drop-down list and can be re-picked. Full steps are in the README.txt inside the ZIP",
 
     stopmoGuideTitle: "Stop motion & animated cursors",
     stopmoLead: "An animated cursor = a set of still frames + a playback speed, looping in order.",
@@ -243,7 +243,7 @@ export const STRINGS = {
     guideS12: "试用光标（真实预览）",
     guide12: "顶栏的「试用光标」会把你的作品变成真正的光标——只在本页面内生效：鼠标移出窗口或切到别的应用，立刻恢复系统光标（无需安装，Mac 上也能用）。动画按预览面板的「毫秒/帧」逐帧切换图片来播放。引擎支持：Chrome 和 Safari 都可用；Safari 上动画的切帧节奏可能依赖鼠标移动（鼠标静止时光标可能停在当前帧）",
     guideS13: "安装到自己的电脑（安装包 .zip）",
-    guide13: "「文件」菜单里的「导出安装包 (.zip)」会把光标和 install.inf 打包在一起。仅 Windows 可用。安装：解压后右键 install.inf 选「安装」（出现系统提示点「是」），再打开 鼠标设置→指针，在方案里选中「AniCur…」并点应用。还原：右键 uninstall.inf 选「安装」，然后在同一对话框里选回 Windows 默认方案并应用。注意：还原会把主指针（箭头）重置为 Windows 默认，如果你之前用的是别的自定义方案，请在那里重新选回。完整步骤见压缩包里的 README.txt",
+    guide13: "「文件」菜单里的「导出安装包 (.zip)」会把光标和 install.inf 打包在一起。仅 Windows 可用。安装：解压后右键 install.inf 选「安装」（出现系统提示点「是」），再打开 鼠标设置→指针，在方案里选中「AniCur…」并点应用。还原：右键 uninstall.inf 选「安装」，然后在同一对话框里选回 Windows 默认方案并应用。注意：还原会把主指针（箭头）重置为 Windows 默认，如果你之前用的是别的自定义方案，请在那里重新选回。以后重新打开「指针」对话框时，方案可能显示为「（无）」——AniCur 方案仍在下拉列表里，可随时重新选中。完整步骤见压缩包里的 README.txt",
 
     stopmoGuideTitle: "定格动画与动态鼠标",
     stopmoLead: "动态鼠标 = 一组定格帧 + 播放速度，按顺序循环播放。",

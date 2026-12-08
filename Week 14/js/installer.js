@@ -187,6 +187,12 @@ Install / 安装:
      打开 设置 → 蓝牙和其他设备 → 鼠标 → 其他鼠标设置 → 指针，
      在"方案"里选中"${id}"，点"应用"。
 
+  Note: if you reopen the Pointers dialog later, the scheme box may show
+  "(None)" — the "${id}" scheme is still in the drop-down list and can
+  be re-picked at any time.
+  注意：以后重新打开"指针"对话框时，"方案"可能显示为"（无）"——
+  "${id}"方案仍在下拉列表里，随时可以重新选中。
+
 Remove / 还原:
   Right-click uninstall.inf and choose "Install" — it removes the scheme
   and the cursor file. If the cursor is still showing, open the Pointers
@@ -199,6 +205,12 @@ Remove / 还原:
   Mouse settings -> Pointers afterwards.
   注意：还原会把主指针（箭头）重置为 Windows 默认；如果你之前用的是
   别的自定义方案，请在 鼠标设置→指针 里重新选回它。
+
+  The remover deletes the cursor file but cannot delete its folder, so an
+  empty folder C:\\Windows\\Cursors\\${id} is left behind. You may delete
+  it manually if you like — it is empty and harmless.
+  卸载只删除光标文件，无法删除文件夹本身，因此会留下一个空文件夹
+  C:\\Windows\\Cursors\\${id}，可手动删除（它是空的，留着也无害）。
 
 Made with AniCur (MOuse7).
 `;
