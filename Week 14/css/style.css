@@ -317,6 +317,9 @@ button.active { background: var(--accent); color: var(--accent-text); }
 button.active::before { background: var(--accent); }
 button:disabled { opacity: 0.4; cursor: default; }
 
+/* Batch Select view-box (v0.13) */
+.batch-buttons { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; max-width: 210px; }
+
 #wheel { display: block; margin: 0 auto 6px; cursor: crosshair; touch-action: none; }
 #lightness-row { font-size: 13px; display: block; margin-bottom: 8px; }
 #lightness { vertical-align: middle; width: 100px; border: none; background: transparent; }
@@ -395,7 +398,15 @@ button.seq-tile::before { content: none; }
   padding: 1px 3px;
   pointer-events: none;
 }
-button.seq-add { display: flex; align-items: center; justify-content: center; font-size: 20px; }
+/* add-frame tile (v0.13): user testing missed it among the frame thumbnails —
+   dashed accent border + big accent ＋ on a plain background set it apart */
+button.seq-add {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 700;
+  color: var(--accent);
+  background: var(--btn-bg);
+  border: 2px dashed var(--accent);
+}
 
 /* custom tooltip (v0.12): replaces the native title bubble so the 0.75s
    delay is ours to control; themed like the dropdown menus, above everything */

@@ -1,4 +1,4 @@
-# AniCur — DIY Animated Cursor Editor (v0.12)
+# AniCur — DIY Animated Cursor Editor (v0.13)
 
 (Displayed app name: **MOuse7** — the owner's pick for the top-left logo.)
 
@@ -182,6 +182,22 @@ state and listen for its events.
       the three size buttons became a 3-step range slider (1–3, live while
       dragging, synced with keys 1/2/3 via the shared "tool" event); a small
       `n×n` readout sits beside it
+- [x] v0.13 (user-test feedback round 2, part 2):
+      **Batch Select view-box** — SELECT + Copy + Paste moved out of the
+      Canvas panel (user testing read them as whole-canvas operations) into
+      a new `#panel-batch` panel named "Batch Select / 批量筛选", joined by
+      Select-all (whole-canvas marquee) and Delete (clears the marquee's
+      pixels back to transparent via `state.clearRegion`, one undo step);
+      every tooltip states it acts on the marquee, not the whole canvas.
+      Button ids are unchanged, so canvas-panel.js kept its wiring.
+      **Hidden-by-default view-boxes** — Sequence and Batch Select start
+      hidden on EVERY load (session-only visibility; the localStorage pref
+      now covers only Guide) and open from the Tools menu; hiding Batch
+      Select while the select tool is active falls back to PAINT so no
+      invisible marquee governs the canvas; the S shortcut reveals the box.
+      **Sequence add-tile** — dashed accent border + larger accent ＋ so it
+      reads as a button, not a frame; its tooltip is now "Add a frame after
+      the current one / 从当前帧后增加一帧"
 - [ ] Onion-skin previous-frame option / toggle
 
 ## Installing a .cur / .ani to verify

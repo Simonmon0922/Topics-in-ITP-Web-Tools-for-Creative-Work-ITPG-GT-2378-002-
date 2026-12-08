@@ -126,16 +126,26 @@ window.addEventListener("pointerdown", (e) => {
 // stays out of state. Stored as an app preference in its own localStorage key.
 const toolsMenu = document.getElementById("tools-menu");
 const HIDDEN_PANELS_KEY = "anicur-hidden-panels";
+// v0.13: Sequence and Batch Select start hidden on EVERY load (owner's spec) —
+// their visibility is session-only; the localStorage pref still covers Guide.
+const SESSION_PANELS = new Set(["panel-sequence", "panel-batch"]);
+const sessionShown = new Set();
 function loadHiddenPanels() {
   try { return JSON.parse(localStorage.getItem(HIDDEN_PANELS_KEY)) || []; }
   catch { return []; }
 }
-function applyPanelVisibility(hiddenIds) {
+function applyPanelVisibility() {
+  const stored = loadHiddenPanels();
   for (const b of toolsMenu.querySelectorAll(".panel-toggle")) {
-    const hidden = hiddenIds.includes(b.dataset.panel);
-    document.getElementById(b.dataset.panel).hidden = hidden;
+    const id = b.dataset.panel;
+    const hidden = SESSION_PANELS.has(id) ? !sessionShown.has(id) : stored.includes(id);
+    document.getElementById(id).hidden = hidden;
     b.classList.toggle("on", !hidden);
   }
+}
+function showSessionPanel(id) {
+  sessionShown.add(id);
+  applyPanelVisibility();
 }
 document.getElementById("btn-tools").addEventListener("click", () => {
   toolsMenu.hidden = !toolsMenu.hidden;
@@ -145,11 +155,20 @@ toolsMenu.addEventListener("click", (e) => {
   if (!b) return;
   if (b.classList.contains("panel-toggle")) {
     // toggles keep the menu open: flipping several panels in a row is the common case
-    const hiddenIds = loadHiddenPanels();
-    const i = hiddenIds.indexOf(b.dataset.panel);
-    if (i >= 0) hiddenIds.splice(i, 1); else hiddenIds.push(b.dataset.panel);
-    localStorage.setItem(HIDDEN_PANELS_KEY, JSON.stringify(hiddenIds));
-    applyPanelVisibility(hiddenIds);
+    const id = b.dataset.panel;
+    if (SESSION_PANELS.has(id)) {
+      if (!sessionShown.delete(id)) sessionShown.add(id);
+      // hiding the Batch Select box mustn't leave an invisible marquee
+      // governing the canvas: fall back to the paint tool
+      if (id === "panel-batch" && !sessionShown.has(id) && state.tool === "select")
+        state.setTool("paint");
+    } else {
+      const hiddenIds = loadHiddenPanels();
+      const i = hiddenIds.indexOf(id);
+      if (i >= 0) hiddenIds.splice(i, 1); else hiddenIds.push(id);
+      localStorage.setItem(HIDDEN_PANELS_KEY, JSON.stringify(hiddenIds));
+    }
+    applyPanelVisibility();
   } else {
     toolsMenu.hidden = true; // ⌨ opens the cheat-sheet overlay
   }
@@ -158,7 +177,7 @@ window.addEventListener("pointerdown", (e) => {
   if (!toolsMenu.hidden && !document.getElementById("tools-wrap").contains(e.target))
     toolsMenu.hidden = true;
 });
-applyPanelVisibility(loadHiddenPanels());
+applyPanelVisibility();
 
 // ---- Style menu: three pixel themes (v0.10) ----
 // Theme lives in state like lang: this listener updates body[data-theme]
@@ -223,7 +242,9 @@ window.addEventListener("keydown", (e) => {
     case "e": case "E": state.setTool("eraser"); return;
     case "i": case "I": state.setTool("pick"); return;
     case "h": case "H": state.setTool("hotspot"); return;
-    case "s": case "S": state.setTool("select"); return;
+    // S also reveals the Batch Select box — the select tool's buttons live
+    // there, and a marquee without its controls visible is a dead end
+    case "s": case "S": showSessionPanel("panel-batch"); state.setTool("select"); return;
     case "1": case "2": case "3": state.setBrushSize(Number(e.key)); return;
     case "ArrowLeft": e.preventDefault(); state.setActive(state.activeFrame - 1); return;
     case "ArrowRight": e.preventDefault(); state.setActive(state.activeFrame + 1); return;

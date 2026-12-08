@@ -38,7 +38,7 @@ function rebuild() {
   const add = document.createElement("button");
   add.className = "seq-tile seq-add";
   add.textContent = "＋";
-  add.dataset.tip = t(state.lang, "addTitle");
+  add.dataset.tip = t(state.lang, "seqAddTitle");
   add.addEventListener("click", () => state.addFrame());
   strip.appendChild(add);
 }

@@ -40,6 +40,7 @@
       <div id="tools-menu" class="menu-list" hidden>
         <button class="panel-toggle" data-panel="panel-guide"><span class="mi-check">✓</span> <span data-i18n="guideTitle">Guide</span></button>
         <button class="panel-toggle" data-panel="panel-sequence"><span class="mi-check">✓</span> <span data-i18n="sequenceTitle">Sequence</span></button>
+        <button class="panel-toggle" data-panel="panel-batch"><span class="mi-check">✓</span> <span data-i18n="batchTitle">Batch Select</span></button>
         <button id="btn-keys" data-tip="Keyboard shortcuts (?)" data-i18n-tip="keysTitle"><span data-i18n="keysLabel">⌨ Shortcuts</span></button>
       </div>
     </span>
@@ -110,10 +111,10 @@
       <div class="guide-list">
         <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M3 17l1-4 9-9 3 3-9 9-4 1z"/><path d="M14 3l2-2 3 3-2 2-3-3z"/></svg><span data-i18n="guideS1">Paint &amp; pick colors</span></summary><p data-i18n="guide1">Left-click on the canvas to paint (PAINT, the pencil) or pick a color (PICK, the dropper)</p></details>
         <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg><span data-i18n="guideS2">Eraser &amp; brush size</span></summary><p data-i18n="guide2">ERASER wipes pixels back to transparent; the Brush size slider (or keys 1/2/3) sets the size PAINT and ERASER share</p></details>
-        <details class="guide-item"><summary><span data-i18n="guideS3">Frames</span></summary><p data-i18n="guide3">◀ ▶ switch frames, ＋ add, ⧉ duplicate current frame, ✕ delete — or click a thumbnail in the Sequence bar below</p></details>
+        <details class="guide-item"><summary><span data-i18n="guideS3">Frames</span></summary><p data-i18n="guide3">◀ ▶ switch frames, ＋ add, ⧉ duplicate current frame, ✕ delete — or open the Sequence bar from the Tools menu and click a thumbnail</p></details>
         <details class="guide-item"><summary><span data-i18n="guideS4">Onion skin</span></summary><p data-i18n="guide4">The translucent pixels on the canvas are the next frame's onion skin</p></details>
         <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg><span data-i18n="guideS5">Hotspot (click point)</span></summary><p data-i18n="guide5">The red cross is the hotspot (the click point). Click the crosshair HOTSPOT button to enter hotspot mode, then click/drag on the canvas to move it; switch back to PAINT so you can't nudge it by accident</p></details>
-        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg><span data-i18n="guideS6">Select, copy &amp; paste</span></summary><p data-i18n="guide6">SELECT (dashed square): drag to marquee a region, Copy (Ctrl+C), then Paste (Ctrl+V) and click where the copy's top-left should go — a ghost preview follows the pointer. Works across frames (copy, switch frame, paste); transparent pixels don't overwrite; Esc cancels; one paste = one undo step</p></details>
+        <details class="guide-item"><summary><svg class="gi" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg><span data-i18n="guideS6">Select, copy &amp; paste</span></summary><p data-i18n="guide6">Open "Batch Select" from the Tools menu. SELECT (dashed square): drag to marquee a region; Copy / Paste / Delete / Select-all act on that selection, never the whole canvas. Paste (Ctrl+V): click where the copy's top-left should go — a ghost preview follows the pointer. Works across frames; transparent pixels don't overwrite; Esc cancels; one paste = one undo step</p></details>
         <details class="guide-item"><summary><span data-i18n="guideS7">Recent colors</span></summary><p data-i18n="guide7">The recent-colors row remembers the last 8 colors you painted with — click to reuse</p></details>
         <details class="guide-item"><summary><span data-i18n="guideS8">Undo / redo</span></summary><p data-i18n="guide8">↶/↷ or Ctrl+Z / Ctrl+Y: undo, redo (one stroke = one step)</p></details>
         <details class="guide-item"><summary><span data-i18n="guideS9">Import</span></summary><p data-i18n="guide9">Import (in the File menu) loads a local .cur/.ani (32×32, 32-bit), replacing the current project — undoable</p></details>
@@ -144,9 +145,6 @@
         <button id="btn-eraser" class="tool-btn" data-tip="ERASER — erase pixels back to transparent (E)" data-i18n-tip="eraserTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 3l5 5-7 7H7l-3-3 8-9z"/><rect x="11" y="16" width="6" height="2"/></svg></button>
         <button id="btn-pick" class="tool-btn" data-tip="PICK — grab a color from the canvas (I)" data-i18n-tip="pickTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="14.5" cy="5.5" r="3.2"/><path d="M10.5 7l2 2L5 16.5H3v-2L10.5 7z"/></svg></button>
         <button id="btn-hotspot" class="tool-btn" data-tip="HOTSPOT — drag the red click-point cross (H)" data-i18n-tip="hotspotTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg></button>
-        <button id="btn-select" class="tool-btn" data-tip="SELECT — drag to marquee a region (S)" data-i18n-tip="selectTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg></button>
-        <button id="btn-copy" data-tip="Copy the selected region (Ctrl+C)" data-i18n="copy" data-i18n-tip="copyTitle" disabled>Copy</button>
-        <button id="btn-paste" data-tip="Paste: click on the canvas to place the copy (Ctrl+V)" data-i18n="paste" data-i18n-tip="pasteTitle" disabled>Paste</button>
         <span class="brush-group">
           <!-- v0.12: the three size buttons became a 3-step slider (owner's request) -->
           <span class="brush-label" data-i18n="brush">Brush size</span>
@@ -154,6 +152,21 @@
                  data-tip="Brush size: 1–3 px square (keys 1/2/3)" data-i18n-tip="brushSliderTitle" />
           <span id="brush-size-val">1×1</span>
         </span>
+      </div>
+    </section>
+
+    <!-- Batch Select (v0.13): marquee select + clipboard ops live together in
+         their own view-box, hidden until opened from the Tools menu — user
+         testing read Copy/Paste inside Canvas as whole-canvas operations.
+         Button ids are unchanged, so canvas-panel.js wiring stays put. -->
+    <section class="panel" id="panel-batch" hidden>
+      <h2 data-i18n="batchTitle">Batch Select</h2>
+      <div class="batch-buttons">
+        <button id="btn-select" class="tool-btn" data-tip="SELECT — drag to marquee a region (S)" data-i18n-tip="selectTitle"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/></svg></button>
+        <button id="btn-select-all" data-tip="Select the whole canvas" data-i18n="selectAll" data-i18n-tip="selectAllTitle">Select all</button>
+        <button id="btn-copy" data-tip="Copy the pixels inside the marquee (Ctrl+C)" data-i18n="copy" data-i18n-tip="copyTitle" disabled>Copy</button>
+        <button id="btn-paste" data-tip="Paste the copied selection: click on the canvas to place it (Ctrl+V)" data-i18n="paste" data-i18n-tip="pasteTitle" disabled>Paste</button>
+        <button id="btn-del-sel" data-tip="Clear the pixels inside the marquee" data-i18n="delSel" data-i18n-tip="delSelTitle" disabled>Delete</button>
       </div>
     </section>
 
@@ -181,8 +194,9 @@
       <button id="btn-play" data-tip="Play / stop the animation preview" data-i18n-tip="playTitle">▶ Loop</button>
     </section>
 
-    <!-- Sequence bar: frame thumbnails timeline (full-width strip) -->
-    <section class="panel" id="panel-sequence">
+    <!-- Sequence bar: frame thumbnails timeline (full-width strip).
+         Hidden on every load since v0.13 (owner's spec); opened via Tools. -->
+    <section class="panel" id="panel-sequence" hidden>
       <h2 data-i18n="sequenceTitle">Sequence</h2>
       <div id="seq-strip"></div>
     </section>

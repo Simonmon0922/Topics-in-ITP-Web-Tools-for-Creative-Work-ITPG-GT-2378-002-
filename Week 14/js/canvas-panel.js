@@ -206,8 +206,10 @@ const btnEraser = document.getElementById("btn-eraser");
 const btnPick = document.getElementById("btn-pick");
 const btnHotspot = document.getElementById("btn-hotspot");
 const btnSelect = document.getElementById("btn-select");
+const btnSelectAll = document.getElementById("btn-select-all");
 const btnCopy = document.getElementById("btn-copy");
 const btnPaste = document.getElementById("btn-paste");
+const btnDelSel = document.getElementById("btn-del-sel");
 const brushSlider = document.getElementById("brush-size");
 const brushVal = document.getElementById("brush-size-val");
 
@@ -216,8 +218,17 @@ btnEraser.addEventListener("click", () => state.setTool("eraser"));
 btnPick.addEventListener("click", () => state.setTool("pick"));
 btnHotspot.addEventListener("click", () => state.setTool("hotspot"));
 btnSelect.addEventListener("click", () => state.setTool("select"));
+btnSelectAll.addEventListener("click", () => {
+  // order matters: setTool fires syncButtons, which clears any selection
+  state.setTool("select");
+  setSelection(0, 0, SIZE - 1, SIZE - 1);
+});
 btnCopy.addEventListener("click", copySelection);
 btnPaste.addEventListener("click", startPaste);
+btnDelSel.addEventListener("click", () => {
+  if (!selection) return;
+  state.clearRegion(selection.x0, selection.y0, selection.x1, selection.y1);
+});
 
 // "input", not "change": the size updates live while the thumb is dragged
 brushSlider.addEventListener("input", () => state.setBrushSize(Number(brushSlider.value)));
@@ -237,6 +248,7 @@ function syncButtons() {
 
 function syncSelectButtons() {
   btnCopy.disabled = !selection;
+  btnDelSel.disabled = !selection;
   btnPaste.disabled = !clipboard;
   btnPaste.classList.toggle("active", pasting);
 }

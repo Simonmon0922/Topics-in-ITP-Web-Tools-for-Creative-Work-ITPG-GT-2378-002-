@@ -150,6 +150,16 @@ class AppState extends EventTarget {
     this.#emit("pixels");
   }
 
+  /** Clear (make transparent) every pixel in the inclusive cell rect. */
+  clearRegion(x0, y0, x1, y1) {
+    this.checkpoint(); // one delete = one undo step
+    const p = this.pixels;
+    for (let y = y0; y <= y1; y++)
+      for (let x = x0; x <= x1; x++)
+        p.fill(0, (y * SIZE + x) * 4, (y * SIZE + x) * 4 + 4);
+    this.#emit("pixels");
+  }
+
   // ---- frames ----
   addFrame() {
     this.checkpoint();
